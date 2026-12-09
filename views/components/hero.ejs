@@ -37,6 +37,13 @@
         display: flex;
     }
 
+    #homeHero .hero-bg-link {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        display: block;
+    }
+
     #homeHero .hero-bg-full {
         position: absolute;
         inset: 0;
@@ -58,6 +65,7 @@
             rgba(255, 255, 255, 0.04) 100%
         );
         z-index: 2;
+        pointer-events: none;
     }
 
     #homeHero .hero-content {
@@ -113,73 +121,72 @@
     }
 
     @media (max-width: 768px) {
-        #homeHero.hero-section {
-            margin: 10px 12px 0 12px !important;
+        #homeHero.hero-section,
+        section#homeHero.hero-section {
+            margin: 10px 12px 12px 12px !important;
+            height: auto !important;
             min-height: 0 !important;
-            border-radius: 14px;
+            max-height: none !important;
+            border-radius: 14px !important;
+            padding: 0 !important;
+            background: transparent !important;
+            background-image: none !important;
+            border: none !important;
+            box-shadow: none !important;
+            display: block !important;
+        }
+
+        #homeHero.hero-section::before,
+        #homeHero.hero-section::after {
+            display: none !important;
+            content: none !important;
         }
 
         #homeHero .hero-slides-track {
+            height: auto !important;
             min-height: 0 !important;
         }
 
         #homeHero .hero-slide {
+            height: auto !important;
             min-height: 0 !important;
-            padding: 18px 16px 36px 16px !important;
-            flex-direction: column !important;
-            align-items: flex-start !important;
-            justify-content: flex-start !important;
-            gap: 12px;
+            padding: 0 !important;
+            display: none !important;
+        }
+
+        #homeHero .hero-slide.is-active {
+            display: block !important;
+        }
+
+        #homeHero .hero-bg-link {
+            position: relative !important;
+            inset: auto !important;
+            width: 100% !important;
+            height: auto !important;
+            display: block !important;
         }
 
         #homeHero .hero-bg-full {
             position: relative !important;
             inset: auto !important;
+            display: block !important;
             width: 100% !important;
             height: auto !important;
-            max-height: 210px;
-            object-fit: contain !important;
+            max-height: none !important;
+            object-fit: cover !important;
             object-position: center !important;
-            border-radius: 10px;
-            order: -1;
+            border-radius: 14px;
+            box-shadow: 0 6px 18px rgba(0, 31, 63, 0.12);
         }
 
-        #homeHero .hero-overlay {
+        #homeHero .hero-overlay,
+        #homeHero .hero-content,
+        #homeHero .super-sale-tag {
             display: none !important;
         }
 
-        #homeHero .hero-content {
-            max-width: 100% !important;
-            width: 100%;
-        }
-
-        #homeHero .hero-content h2 {
-            font-size: 24px !important;
-            margin: 8px 0 8px 0 !important;
-            line-height: 1.22;
-        }
-
-        #homeHero .hero-content p {
-            font-size: 13.5px !important;
-            margin-bottom: 14px !important;
-            line-height: 1.5;
-        }
-
-        #homeHero .shop-now-btn {
-            padding: 10px 20px !important;
-            font-size: 13.5px !important;
-        }
-
-        #homeHero .super-sale-tag {
-            position: static !important;
-            transform: none !important;
-            margin-top: 4px;
-            padding: 8px 14px !important;
-            align-self: flex-start;
-        }
-
         #homeHero .slider-dots {
-            bottom: 10px;
+            bottom: 8px;
         }
     }
 </style>
@@ -211,7 +218,9 @@
                 : rawTitle;
         %>
             <div class="hero-slide <%= index === 0 ? 'is-active' : '' %>" data-slide-index="<%= index %>">
-                <img src="<%= slide.image %>" alt="<%= slide.title || 'Sahulat One Banner' %>" class="hero-bg-full">
+                <a href="<%= slide.buttonLink || '/collections' %>" class="hero-bg-link" aria-label="<%= slide.title || 'Sahulat One Banner' %>">
+                    <img src="<%= slide.image %>" alt="<%= slide.title || 'Sahulat One Banner' %>" class="hero-bg-full">
+                </a>
                 <div class="hero-overlay"></div>
 
                 <div class="hero-content">
