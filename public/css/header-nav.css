@@ -1,0 +1,328 @@
+/* TOP BAR */
+.top-bar {
+    background-color: var(--navy-blue);
+    color: white;
+    font-size: 13px;
+    padding: 10px 4%;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.top-bar-left {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    animation: topBarLeftRight 16s ease-in-out infinite alternate;
+}
+
+.top-bar:hover .top-bar-left {
+    animation-play-state: paused;
+}
+
+@keyframes topBarLeftRight {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(calc(92vw - 100%));
+    }
+}
+
+.top-bar-left span {
+    margin-right: 75px;
+}
+
+.top-bar-left span:last-child {
+    margin-right: 0;
+}
+
+.top-bar-left i {
+    color: var(--accent-yellow);
+    margin-right: 8px;
+}
+
+.top-bar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.top-bar-right a {
+    color: white;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.top-bar-right a:hover {
+    color: var(--accent-yellow);
+}
+
+/* MAIN HEADER */
+.main-header {
+    background-color: white;
+    padding: 12px 4%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+/* LOGO BRAND */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.custom-logo-img {
+    height: 70px;
+    width: auto;
+    max-width: 280px;
+    object-fit: contain;
+    display: block;
+}
+
+.logo-icon {
+    background-color: var(--navy-blue);
+    color: var(--accent-yellow);
+    font-size: 25px;
+    padding: 9px 13px;
+    border-radius: 8px;
+}
+
+.logo-text h1 {
+    font-size: 24px;
+    color: var(--navy-blue);
+    font-weight: 800;
+    line-height: 1.05;
+}
+
+.logo-text h1 span {
+    color: var(--accent-yellow);
+}
+
+.logo-text p {
+    font-size: 12px;
+    color: #666;
+    letter-spacing: 0.4px;
+}
+
+/* SEARCH CONTAINER */
+.search-container {
+    flex: 1;
+    max-width: 440px;
+    min-width: 200px;
+    display: flex;
+    align-items: center;
+    border: 2px solid var(--navy-blue);
+    border-radius: 25px;
+    overflow: hidden;
+    height: 42px;
+}
+
+.search-container input {
+    flex: 1;
+    border: none;
+    padding: 0 16px;
+    outline: none;
+    font-size: 14px;
+}
+
+.search-container button {
+    background-color: var(--navy-blue);
+    color: white;
+    border: none;
+    width: 52px;
+    height: 100%;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+/* HEADER ACTIONS */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-shrink: 0;
+}
+
+.action-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    cursor: pointer;
+}
+
+.action-item i {
+    font-size: 21px;
+    color: var(--navy-blue);
+}
+
+.icon-badge-container {
+    position: relative;
+}
+
+.icon-badge-container .badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background-color: var(--accent-yellow);
+    color: var(--navy-blue);
+    font-size: 10px;
+    font-weight: bold;
+    border-radius: 50%;
+    padding: 1px 5px;
+}
+
+.action-item div {
+    display: flex;
+    flex-direction: column;
+}
+
+.action-item .small-text {
+    font-size: 12px;
+    color: #777;
+}
+
+.action-item strong {
+    font-size: 13px;
+    color: var(--navy-blue);
+}
+
+/* NAVIGATION BAR (CENTERED TABS + BARA BACKGROUND + CLEAN GAPS + PROFESSIONAL UI) */
+.nav-bar {
+    background: linear-gradient(90deg, #001933 0%, #00274f 50%, #001933 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 4%;
+    height: 60px;
+    border-bottom: 2px solid rgba(254, 208, 0, 0.25);
+    box-shadow: 0 4px 12px rgba(0, 15, 35, 0.12);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    height: 100%;
+    margin-left: 0;
+}
+
+.nav-links li {
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+.nav-links li a {
+    color: rgba(255, 255, 255, 0.92);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    padding: 0 18px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 3px solid transparent;
+    transition: all 0.25s ease;
+}
+
+.nav-links li a i {
+    color: var(--accent-yellow);
+    font-size: 14px;
+    transition: transform 0.25s ease;
+}
+
+.nav-links li a:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.08);
+    border-bottom-color: rgba(254, 208, 0, 0.65);
+}
+
+.nav-links li a:hover i {
+    transform: translateY(-1px);
+}
+
+.nav-links li.active a {
+    color: var(--accent-yellow);
+    background-color: rgba(254, 208, 0, 0.12);
+    border-bottom-color: var(--accent-yellow);
+}
+
+/* COLLECTIONS SMOOTH SLIDE-DOWN MENU */
+.dropdown-item {
+    position: relative;
+}
+
+.dropdown-item .arrow-icon {
+    font-size: 12px;
+    transition: transform 0.3s ease;
+}
+
+.dropdown-item:hover .arrow-icon {
+    transform: rotate(180deg);
+}
+
+.collections-dropdown-slider {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 275px;
+    background-color: white;
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+    border-top: 3px solid var(--accent-yellow);
+    z-index: 999;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transform: translateY(-10px);
+    transition: max-height 0.4s ease, opacity 0.3s ease, transform 0.3s ease;
+}
+
+.dropdown-item:hover .collections-dropdown-slider,
+.dropdown-item:focus-within .collections-dropdown-slider {
+    max-height: 620px;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.collections-dropdown-slider .dropdown-col-link {
+    display: flex !important;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 16px !important;
+    color: var(--navy-blue) !important;
+    border-bottom: 1px solid #f0f0f0 !important;
+    height: auto !important;
+    font-size: 14px !important;
+    transition: background 0.2s, padding-left 0.2s;
+}
+
+.collections-dropdown-slider .dropdown-col-link:hover {
+    background-color: #f4f7fa !important;
+    padding-left: 20px !important;
+    color: var(--primary-blue) !important;
+}
+
+.collections-dropdown-slider .dropdown-view-all {
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    padding: 11px !important;
+    background-color: var(--accent-yellow) !important;
+    color: var(--navy-blue) !important;
+    font-weight: 700 !important;
+    font-size: 13px !important;
+    height: auto !important;
+}

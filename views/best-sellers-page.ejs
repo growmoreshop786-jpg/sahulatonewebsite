@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Best Sellers - Sahulat One</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/header-nav.css">
+    <link rel="stylesheet" href="/css/pages-sections.css">
+</head>
+<body>
+
+    <%- include('components/header') %>
+
+    <!-- FULL-WIDTH WIDE BEST SELLERS BANNER -->
+    <section class="section-container" style="margin-top: 15px; margin-bottom: 18px;">
+        <div style="position: relative; width: 100%; height: 340px; border-radius: 14px; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,0.12); background: #0a0f1d;">
+            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&q=80&w=1400" alt="Best Sellers Banner" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.65;">
+            <div style="position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 20px; background: radial-gradient(circle, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.65) 100%);">
+                <span class="badge-welcome" style="margin-bottom: 10px;">CUSTOMER FAVORITES</span>
+                <h1 style="color: white; font-size: 50px; font-weight: 900; letter-spacing: 3px; text-transform: uppercase; text-shadow: 0 4px 15px rgba(0,0,0,0.5); margin: 0;">
+                    BEST SELLERS
+                </h1>
+            </div>
+        </div>
+    </section>
+
+    <!-- BEST SELLERS PRODUCTS GRID -->
+    <div style="min-height: 45vh;">
+        <%- include('components/best-sellers') %>
+    </div>
+
+    <%- include('components/footer') %>
+
+    <script src="/script.js"></script>
+</body>
+</html>

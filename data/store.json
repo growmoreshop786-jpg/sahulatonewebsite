@@ -1,0 +1,219 @@
+{
+  "collections": [
+    {
+      "id": 1,
+      "name": "Mobiles & Accessories",
+      "icon": "fa-mobile-screen-button",
+      "color": "card-blue",
+      "image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&q=80&w=150"
+    },
+    {
+      "id": 2,
+      "name": "Laptops & Computers",
+      "icon": "fa-laptop",
+      "color": "card-purple",
+      "image": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&q=80&w=150"
+    },
+    {
+      "id": 3,
+      "name": "Audio & Wearables",
+      "icon": "fa-headphones",
+      "color": "card-yellow",
+      "image": "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&q=80&w=150"
+    },
+    {
+      "id": 4,
+      "name": "Home Appliances",
+      "icon": "fa-plug",
+      "color": "card-green",
+      "image": "https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?auto=format&fit=crop&q=80&w=150"
+    },
+    {
+      "id": 5,
+      "name": "Smart Gadgets",
+      "icon": "fa-stopwatch",
+      "color": "card-pink",
+      "image": "https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&q=80&w=150"
+    },
+    {
+      "id": 6,
+      "name": "Beauty & Personal Care",
+      "icon": "fa-pump-soap",
+      "color": "card-blue",
+      "image": "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&q=80&w=150"
+    },
+    {
+      "id": 7,
+      "name": "Fashion & Lifestyle",
+      "icon": "fa-shirt",
+      "color": "card-purple",
+      "image": "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&q=80&w=150"
+    },
+    {
+      "id": 8,
+      "name": "Toys & Games",
+      "icon": "fa-car",
+      "color": "card-yellow",
+      "image": "https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&q=80&w=150"
+    },
+    {
+      "id": 9,
+      "name": "Bags & Accessories",
+      "icon": "fa-bag-shopping",
+      "color": "card-green",
+      "image": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&q=80&w=150"
+    },
+    {
+      "id": 10,
+      "name": "Gifts & More",
+      "icon": "fa-gift",
+      "color": "card-pink",
+      "image": "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&q=80&w=150"
+    },
+    {
+      "id": 1796426536743,
+      "name": "watch",
+      "icon": "fa-stopwatch",
+      "color": "card-blue",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcST1ck7Hht5uAUK13A-DcQsW5MgVndHd87ZSZbTsj7lBg&s=10"
+    }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "collectionId": 3,
+      "isBestSeller": true,
+      "isDeal": true,
+      "name": "Wireless Earbuds",
+      "price": "2,999",
+      "oldPrice": "4,999",
+      "badge": "Hot",
+      "badgeColor": "badge-red",
+      "rating": "4.8 (12k+)",
+      "image": "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&q=80&w=180"
+    },
+    {
+      "id": 2,
+      "collectionId": 5,
+      "isBestSeller": true,
+      "isDeal": false,
+      "name": "Smart Watch",
+      "price": "3,499",
+      "oldPrice": "5,999",
+      "badge": "Top Rated",
+      "badgeColor": "badge-orange",
+      "rating": "4.7 (10k+)",
+      "image": "https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&q=80&w=180"
+    },
+    {
+      "id": 3,
+      "collectionId": 1,
+      "isBestSeller": true,
+      "isDeal": true,
+      "name": "Power Bank 20000mAh",
+      "price": "1,999",
+      "oldPrice": "2,999",
+      "badge": "40% OFF",
+      "badgeColor": "badge-red",
+      "rating": "4.8 (8k+)",
+      "image": "https://images.unsplash.com/photo-1609592424109-dd9892f1b17c?auto=format&fit=crop&q=80&w=180"
+    },
+    {
+      "id": 4,
+      "collectionId": 3,
+      "isBestSeller": true,
+      "isDeal": false,
+      "name": "Gaming Headset",
+      "price": "3,199",
+      "oldPrice": "4,999",
+      "badge": "",
+      "badgeColor": "",
+      "rating": "4.7 (7k+)",
+      "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&q=80&w=180"
+    },
+    {
+      "id": 5,
+      "collectionId": 5,
+      "isBestSeller": true,
+      "isDeal": true,
+      "name": "Smart Watch Ultra",
+      "price": "4,999",
+      "oldPrice": "7,999",
+      "badge": "Mega Deal",
+      "badgeColor": "badge-red",
+      "rating": "4.8 (6k+)",
+      "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&q=80&w=180"
+    },
+    {
+      "id": 6,
+      "collectionId": 6,
+      "isBestSeller": true,
+      "isDeal": false,
+      "name": "Beauty Care Set",
+      "price": "1,799",
+      "oldPrice": "2,999",
+      "badge": "",
+      "badgeColor": "",
+      "rating": "4.7 (5k+)",
+      "image": "https://images.unsplash.com/photo-1608248597481-496100c8c836?auto=format&fit=crop&q=80&w=180"
+    },
+    {
+      "id": "1796467622239",
+      "name": "HOTTU TS03HOTTU TS03 Wireless Gaming Earbuds – Quad Mic ENC, Low Latency & 35 Hours Playtime",
+      "description": "Quad Mic ENC Noise Cancellation\r\nLow Latency Gaming Mode\r\nPowerful Bass Stereo Sound\r\nBluetooth Stable Connectivity\r\nErgonomic In-Ear Comfortable Fit\r\nFuturistic Gaming Design Case\r\nTouch Control Functionality\r\nAuto Pairing & Easy Connectivity",
+      "specifications": "a1",
+      "image": "https://pub-cb1d2b6d86ef4c959752d5e30cc98795.r2.dev/products/1796467621634-ts03_cf836633-723f-4516-9a7c-5be34dc75e62.avif",
+      "gallery": [
+        "https://pub-cb1d2b6d86ef4c959752d5e30cc98795.r2.dev/products/1796467621634-ts03_cf836633-723f-4516-9a7c-5be34dc75e62.avif",
+        "https://pub-cb1d2b6d86ef4c959752d5e30cc98795.r2.dev/products/1796599685054-msccv-ts03.avif",
+        "https://pub-cb1d2b6d86ef4c959752d5e30cc98795.r2.dev/products/1796599685601-e8u59-kjnwo.avif"
+      ],
+      "rating": "4.8",
+      "reviewsCount": "",
+      "aboutItems": "Quad Mic ENC Noise Cancellation\r\nLow Latency Gaming Mode\r\nPowerful Bass Stereo Sound"
+    },
+    {
+      "id": 1796772886609,
+      "name": "ITEM FINDER",
+      "image": "https://pub-cb1d2b6d86ef4c959752d5e30cc98795.r2.dev/products/1796772885567-5b3mz-01m64a8cgdtp0e57z5ws2va9j1.jpg",
+      "gallery": [
+        "https://pub-cb1d2b6d86ef4c959752d5e30cc98795.r2.dev/products/1796772885567-5b3mz-01m64a8cgdtp0e57z5ws2va9j1.jpg"
+      ],
+      "rating": "4.5",
+      "reviewsCount": "12",
+      "aboutItems": "bnavor Item Finder – OTag Dual\r\n\r\n- Find your Keys & Wallet\r\n- Locate your Car\r\n- Keep Track of your Bike",
+      "description": "🔹 bnavor Item Finder – OTag Dual\r\n\r\n- ✅ Find your Keys & Wallet\r\n- 🚗 Locate your Car\r\n- 🏍️ Keep Track of your Bike\r\n- 💻 Find your Laptop\r\n- 📱 Compatible with Apple Find My\r\n- 🤖 Works with Android Find Hub\r\n- 🔋 Replaceable CR2032 Battery",
+      "specifications": "Brand\tBNoVoR\r\nAvailability\tIn stock"
+    },
+    {
+      "id": 1796773118731,
+      "name": "HOTTU BH03 Bluetooth Headphone | Micro SD | AUX",
+      "image": "https://pub-cb1d2b6d86ef4c959752d5e30cc98795.r2.dev/products/1796773118211-cwjwj-01m1pnt3rhg4a0m18tsr8p36jz.webp",
+      "gallery": [
+        "https://pub-cb1d2b6d86ef4c959752d5e30cc98795.r2.dev/products/1796773118211-cwjwj-01m1pnt3rhg4a0m18tsr8p36jz.webp"
+      ],
+      "rating": "4.4",
+      "reviewsCount": "10",
+      "aboutItems": "Extra Bass Stereo Sound\r\nBluetooth 5.4 Stable Connectivity\r\nUp to 16 Hours Playtime\r\n40mm Powerful Audio Drivers\r\nTF Card Support\r\n3.5mm AUX Connectivity",
+      "description": "Extra Bass Stereo Sound\r\nBluetooth 5.4 Stable Connectivity\r\nUp to 16 Hours Playtime\r\n40mm Powerful Audio Drivers\r\nTF Card Support\r\n3.5mm AUX Connectivity\r\nType-C Charging Port\r\nHands-Free Mic for Calls\r\nFoldable & Portable Design\r\nComfortable Over-Ear Fit",
+      "specifications": "Brand\tHOTTU\r\nCategory\tHEADPHONES\r\nAvailability\tIn stock"
+    }
+  ],
+  "heroBanners": [
+    {
+      "id": 1796468937023,
+      "badge": "",
+      "title": "smart",
+      "description": "",
+      "buttonText": "Shop Now",
+      "buttonLink": "/collections",
+      "saleSmall": "UP TO",
+      "salePercent": "",
+      "saleLabel": "",
+      "image": "https://pub-cb1d2b6d86ef4c959752d5e30cc98795.r2.dev/hero-banners/1796468936221-smart-electronics-and-car-accessories-banner.png?v=1796599508735"
+    }
+  ],
+  "contactMessages": [],
+  "announcementBars": [],
+  "newsletterSubscribers": []
+}

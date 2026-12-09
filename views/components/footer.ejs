@@ -1,0 +1,132 @@
+<!-- FOOTER -->
+<footer id="contact">
+    <div class="footer-top">
+        <div class="footer-col footer-about">
+            <a href="/" style="text-decoration: none; display: inline-block;">
+                <img src="/sahulat-logo.png" alt="Sahulat One Logo" class="custom-logo-img footer-logo-img">
+            </a>
+        </div>
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/about">About Us</a></li>
+                <li><a href="/contact">Contact Us</a></li>
+                <li><a href="/collections">Collections</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Customer Support</h4>
+            <ul>
+                <li><a href="/contact">Help Center</a></li>
+                <li><a href="/about">Shipping Info</a></li>
+                <li><a href="/about">Return Policy</a></li>
+                <li><a href="/deals">Super Deals</a></li>
+            </ul>
+        </div>
+        <div class="footer-col newsletter-col">
+            <h4>Stay Connected</h4>
+            <p>Subscribe to our newsletter for exclusive deals!</p>
+            <form class="subscribe-form" id="footerSubscribeForm" action="/admin/api/newsletter" method="POST">
+                <input type="email" name="email" id="footerNewsletterEmail" placeholder="Enter your email" required>
+                <button type="submit" id="footerSubscribeBtn">Subscribe</button>
+            </form>
+            <small id="footerSubscribeMsg" style="display: block; margin-top: 8px; font-size: 12px; color: #cbd5e1;"></small>
+        </div>
+        <div class="footer-col social-col">
+            <h4>Follow Us</h4>
+            <div class="footer-social-icons">
+                <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2026 Sahulat One. All Rights Reserved.</p>
+        <div class="footer-policies">
+            <a href="/about">Privacy Policy</a> | <a href="/about">Terms &amp; Conditions</a>
+        </div>
+    </div>
+</footer>
+
+<script>
+    (function () {
+        const form = document.getElementById('footerSubscribeForm');
+        const input = document.getElementById('footerNewsletterEmail');
+        const btn = document.getElementById('footerSubscribeBtn');
+        const msg = document.getElementById('footerSubscribeMsg');
+        if (!form || !input || !btn || !msg) return;
+
+        const MESSAGE_DURATION_MS = 4000; // 4 seconds
+        let hideTimer = null;
+
+        function showTimedMessage(text, color) {
+            clearTimeout(hideTimer);
+            msg.style.color = color;
+            msg.textContent = text;
+
+            hideTimer = setTimeout(function () {
+                msg.textContent = '';
+            }, MESSAGE_DURATION_MS);
+        }
+
+        form.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+
+            const email = String(input.value || '').trim();
+            if (!email) return;
+
+            btn.disabled = true;
+            btn.textContent = 'Saving...';
+            clearTimeout(hideTimer);
+            msg.style.color = '#cbd5e1';
+            msg.textContent = '';
+
+            const endpoints = ['/admin/api/newsletter', '/api/newsletter'];
+            let handled = false;
+
+            for (const url of endpoints) {
+                try {
+                    const res = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ email })
+                    });
+
+                    if (res.status === 404) {
+                        continue;
+                    }
+
+                    const data = await res.json();
+                    handled = true;
+
+                    if (res.ok && data.success) {
+                        showTimedMessage(
+                            data.message || 'Subscribed! Your email has been saved.',
+                            '#FED000'
+                        );
+                        input.value = '';
+                    } else {
+                        showTimedMessage(
+                            data.message || 'Could not subscribe. Try again.',
+                            '#fca5a5'
+                        );
+                    }
+                    break;
+                } catch (_) {
+                    // Try next endpoint if available
+                }
+            }
+
+            if (!handled) {
+                showTimedMessage('Network error. Please try again.', '#fca5a5');
+            }
+
+            btn.disabled = false;
+            btn.textContent = 'Subscribe';
+        });
+    })();
+</script>

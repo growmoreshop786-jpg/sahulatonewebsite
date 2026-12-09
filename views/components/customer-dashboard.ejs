@@ -1,0 +1,132 @@
+<!-- CUSTOMER DASHBOARD COMPONENT -->
+<style>
+    .cust-dash-wrap { max-width: 1220px; margin: 26px auto 48px auto; padding: 0 20px; }
+    .cust-dash-grid { display: grid; grid-template-columns: 270px 1fr; gap: 22px; align-items: start; }
+    .cust-sidebar, .cust-main-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        padding: 22px;
+        box-shadow: 0 6px 20px rgba(0, 31, 63, 0.05);
+    }
+    .cust-avatar-box { border-bottom: 1px solid #f1f5f9; padding-bottom: 14px; margin-bottom: 14px; }
+    .cust-avatar-circle {
+        width: 50px; height: 50px; border-radius: 50%;
+        background: #001f3f; color: #FED000;
+        font-size: 20px; font-weight: 800;
+        display: inline-flex; align-items: center; justify-content: center; margin-bottom: 8px;
+    }
+    .cust-sidebar h3 { margin: 0 0 2px 0; font-size: 18px; font-weight: 800; color: #001f3f; }
+    .cust-sidebar small { color: #64748b; font-size: 13px; word-break: break-all; }
+    .cust-nav-btn {
+        width: 100%; text-align: left; padding: 11px 14px; margin-bottom: 8px;
+        border-radius: 10px; border: none; background: #f8fafc; color: #001f3f;
+        font-size: 14px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 10px;
+    }
+    .cust-nav-btn.is-active, .cust-nav-btn:hover { background: #001f3f; color: #FED000; }
+    .cust-logout-btn {
+        width: 100%; margin-top: 8px; padding: 11px 14px; border-radius: 10px;
+        border: 1.5px solid #001f3f; background: #ffffff; color: #001f3f;
+        font-size: 14px; font-weight: 800; cursor: pointer;
+    }
+    .cust-logout-btn:hover { background: #FED000; }
+    .cust-panel { display: none; }
+    .cust-panel.is-active { display: block; }
+    .cust-panel-title {
+        margin: 0 0 18px 0; font-size: 22px; font-weight: 800; color: #001f3f;
+        border-left: 4px solid #FED000; padding-left: 12px;
+    }
+    .cust-stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 20px; }
+    .cust-stat-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; }
+    .cust-stat-box small { display: block; color: #64748b; font-weight: 700; font-size: 12.5px; }
+    .cust-stat-box strong { font-size: 24px; font-weight: 800; color: #001f3f; }
+    .track-box { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+    .track-input { flex: 1; min-width: 220px; padding: 11px 14px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-size: 14px; }
+    .cust-primary-btn {
+        padding: 11px 22px; border-radius: 10px; border: 1.5px solid #001f3f;
+        background: #001f3f; color: #FED000; font-size: 14px; font-weight: 700; cursor: pointer;
+    }
+    .cust-primary-btn:hover { background: #FED000; color: #001f3f; }
+    .order-card-item { border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; background: #f8fafc; }
+    .order-status-pill { padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; background: #001f3f; color: #FED000; }
+    .addr-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 16px; }
+    .addr-field label { display: block; font-size: 13px; font-weight: 700; color: #001f3f; margin-bottom: 5px; }
+    .addr-field input { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-size: 14px; box-sizing: border-box; }
+    @media (max-width: 820px) {
+        .cust-dash-grid, .cust-stats-row, .addr-grid { grid-template-columns: 1fr; }
+    }
+</style>
+
+<div class="cust-dash-wrap">
+    <div id="accountGuestNotice" style="display:none; background:#ffffff; border:1px solid #e2e8f0; border-radius:16px; padding:32px; text-align:center;">
+        <h2 style="margin:0 0 10px 0; color:#001f3f;">Please Log In to View Your Dashboard</h2>
+        <p style="color:#64748b; margin:0 0 18px 0;">Log in with your registered email and password.</p>
+        <button type="button" class="cust-primary-btn" data-open-login>Log in Now</button>
+    </div>
+
+    <div id="accountDashboardShell" class="cust-dash-grid" style="display:none;">
+        <aside class="cust-sidebar">
+            <div class="cust-avatar-box">
+                <div class="cust-avatar-circle" id="dashAvatarInitial">U</div>
+                <h3 id="dashSidebarName">Customer</h3>
+                <small id="dashSidebarEmail"></small>
+            </div>
+            <button type="button" class="cust-nav-btn is-active" data-dash-tab="overview"><i class="fa-solid fa-gauge"></i> Dashboard</button>
+            <button type="button" class="cust-nav-btn" data-dash-tab="orders"><i class="fa-solid fa-box-open"></i> My Orders</button>
+            <button type="button" class="cust-nav-btn" data-dash-tab="track"><i class="fa-solid fa-truck-fast"></i> Track Order</button>
+            <button type="button" class="cust-nav-btn" data-dash-tab="address"><i class="fa-solid fa-location-dot"></i> Saved Address</button>
+            <button type="button" id="dashLogoutBtn" class="cust-logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Log out</button>
+        </aside>
+
+        <section class="cust-main-card">
+            <div id="dashPanel-overview" class="cust-panel is-active">
+                <h2 class="cust-panel-title">Customer Dashboard</h2>
+                <div class="cust-stats-row">
+                    <div class="cust-stat-box"><small>Total Orders</small><strong id="dashStatOrders">0</strong></div>
+                    <div class="cust-stat-box"><small>Wishlist Items</small><strong id="dashStatWishlist">0</strong></div>
+                    <div class="cust-stat-box"><small>Cart Items</small><strong id="dashStatCart">0</strong></div>
+                </div>
+                <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:16px;">
+                    <h4 style="margin:0 0 6px 0; color:#001f3f;">Saved Delivery Address</h4>
+                    <p id="dashOverviewAddress" style="margin:0; color:#475569; font-size:14px;">Not saved yet.</p>
+                </div>
+            </div>
+
+            <div id="dashPanel-orders" class="cust-panel">
+                <h2 class="cust-panel-title">My Orders</h2>
+                <div id="dashOrdersContainer"></div>
+            </div>
+
+            <div id="dashPanel-track" class="cust-panel">
+                <h2 class="cust-panel-title">Track Your Order</h2>
+                <div class="track-box">
+                    <input type="text" id="trackOrderNumberInput" class="track-input" placeholder="Enter Order #">
+                    <button type="button" id="trackOrderSearchBtn" class="cust-primary-btn">Track Order</button>
+                </div>
+                <div id="trackOrderResult"></div>
+            </div>
+
+            <div id="dashPanel-address" class="cust-panel">
+                <h2 class="cust-panel-title">Saved Delivery Address</h2>
+                <form id="dashAddressForm">
+                    <div class="addr-grid">
+                        <div class="addr-field"><label for="addrFullName">Full Name</label><input type="text" id="addrFullName" required></div>
+                        <div class="addr-field"><label for="addrPhone">Phone Number</label><input type="tel" id="addrPhone" required></div>
+                        <div class="addr-field"><label for="addrCity">City</label><input type="text" id="addrCity" required></div>
+                        <div class="addr-field"><label for="addrStreet">Complete Delivery Address</label><input type="text" id="addrStreet" required></div>
+                    </div>
+                    <button type="submit" class="cust-primary-btn">Save Address</button>
+                </form>
+            </div>
+        </section>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const saved = localStorage.getItem('sahulat_one_active_customer_v1');
+        if (!saved && typeof window.openLoginModal === 'function') {
+            window.openLoginModal(null);
+        }
+    });
+</script>

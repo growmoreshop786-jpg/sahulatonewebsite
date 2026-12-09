@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= collection.name %> - Sahulat One</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/header-nav.css">
+    <link rel="stylesheet" href="/css/pages-sections.css">
+    <style>
+        #collection-products.section-container,
+        #collection-products.section-container *,
+        #collection-products.section-container *::before,
+        #collection-products.section-container *::after {
+            box-sizing: border-box;
+        }
+
+        #collection-products.section-container {
+            margin: 24px 2.5%;
+            width: auto;
+            min-height: 45vh;
+            background-color: #ffffff;
+        }
+
+        #collection-products .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        #collection-products .product-card {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 0;
+            overflow: hidden;
+            text-align: center;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+            transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+        }
+
+        #collection-products .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #001f3f 0%, #FED000 100%);
+            opacity: 0;
+            transition: opacity 0.24s ease;
+            z-index: 4;
+        }
+
+        #collection-products .product-card:hover {
+            transform: translateY(-5px);
+            border-color: #cbd5e1;
+            box-shadow: 0 16px 30px rgba(0, 31, 63, 0.09);
+        }
+
+        #collection-products .product-card:hover::before {
+            opacity: 1;
+        }
+
+        #collection-products .product-media {
+            position: relative;
+            width: calc(100% - 24px);
+            height: 220px;
+            margin: 12px auto 0 auto;
+            background-color: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        #collection-products .product-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            border: none;
+            border-radius: 0;
+            margin: 0;
+            padding: 0;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        #collection-products .product-card:hover .product-media img {
+            transform: scale(1.05);
+        }
+
+        #collection-products .wishlist-toggle-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid #e2e8f0;
+            background-color: rgba(255, 255, 255, 0.96);
+            color: #001f3f;
+            font-size: 15px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 3;
+            box-shadow: 0 4px 10px rgba(0, 31, 63, 0.12);
+            transition: all 0.2s ease;
+        }
+
+        #collection-products .wishlist-toggle-btn:hover,
+        #collection-products .wishlist-toggle-btn.is-wishlisted {
+            background-color: #001f3f;
+            color: #FED000;
+            border-color: #001f3f;
+            transform: scale(1.06);
+        }
+
+        #collection-products .p-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            z-index: 2;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+        }
+
+        #collection-products .badge-red {
+            background-color: #001f3f;
+            color: #FED000;
+        }
+
+        #collection-products .badge-orange {
+            background-color: #FED000;
+            color: #001f3f;
+        }
+
+        #collection-products .discount-pill {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            background-color: #fef3c7;
+            color: #92400e;
+            border: 1px solid #fcd34d;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 6px;
+            z-index: 2;
+        }
+
+        #collection-products .product-body {
+            padding: 15px 16px 17px 16px;
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            flex: 1 1 auto;
+            justify-content: space-between;
+        }
+
+        #collection-products .product-link {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        #collection-products .product-card h5 {
+            font-size: 16px;
+            color: #0f172a;
+            font-weight: 700;
+            margin: 0 0 7px 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            transition: color 0.2s ease;
+        }
+
+        #collection-products .product-link:hover h5 {
+            color: #001f3f;
+            text-decoration: underline;
+        }
+
+        #collection-products .rating {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 3px;
+            font-size: 12.5px;
+            color: #f59e0b;
+            margin-bottom: 10px;
+        }
+
+        #collection-products .rating span {
+            color: #64748b;
+            font-size: 12.5px;
+            margin-left: 4px;
+            font-weight: 600;
+        }
+
+        #collection-products .price {
+            font-size: 18px;
+            font-weight: 800;
+            color: #001f3f;
+            margin-bottom: 13px;
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        #collection-products .price .old-price {
+            font-size: 13px;
+            color: #94a3b8;
+            font-weight: 500;
+            text-decoration: line-through;
+        }
+
+        #collection-products .add-to-cart-btn {
+            width: 100%;
+            background-color: #001f3f;
+            color: #ffffff;
+            border: 1.5px solid #001f3f;
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            transition: all 0.2s ease;
+        }
+
+        #collection-products .add-to-cart-btn:hover {
+            background-color: #FED000;
+            color: #001f3f;
+            border-color: #001f3f;
+        }
+
+        #collection-products .add-to-cart-btn.is-added {
+            background-color: #16a34a;
+            border-color: #16a34a;
+            color: #ffffff;
+        }
+
+        .coming-soon-box {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            padding: 44px 24px;
+            text-align: center;
+            border-radius: 16px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+        }
+
+        .coming-soon-badge {
+            display: inline-block;
+            background: #FED000;
+            color: #001f3f;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            padding: 4px 12px;
+            border-radius: 9999px;
+            margin-bottom: 12px;
+        }
+
+        .coming-soon-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #001f3f;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 700;
+            padding: 10px 18px;
+            border-radius: 10px;
+            transition: all 0.2s ease;
+        }
+
+        .coming-soon-btn:hover {
+            background-color: #FED000;
+            color: #001f3f;
+        }
+
+        .cart-toast-notification {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            background-color: #001f3f;
+            color: #ffffff;
+            border-left: 4px solid #FED000;
+            padding: 13px 18px;
+            border-radius: 10px;
+            box-shadow: 0 12px 28px rgba(0, 31, 63, 0.24);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13.5px;
+            font-weight: 700;
+            z-index: 9999;
+            opacity: 0;
+            transform: translateY(14px);
+            pointer-events: none;
+            transition: opacity 0.22s ease, transform 0.22s ease;
+        }
+
+        .cart-toast-notification.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .cart-toast-notification .toast-check-icon {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background-color: #16a34a;
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 1024px) {
+            #collection-products .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 14px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            #collection-products.section-container {
+                margin: 20px 2.5%;
+            }
+
+            #collection-products .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+
+            #collection-products .product-media {
+                width: calc(100% - 16px);
+                height: 165px;
+                margin: 8px auto 0 auto;
+            }
+
+            #collection-products .product-body {
+                padding: 12px;
+            }
+
+            #collection-products .product-card h5 {
+                font-size: 14.5px;
+            }
+
+            #collection-products .price {
+                font-size: 15.5px;
+            }
+
+            #collection-products .add-to-cart-btn {
+                padding: 9px 8px;
+                font-size: 12.5px;
+            }
+
+            .cart-toast-notification {
+                left: 16px;
+                right: 16px;
+                bottom: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <%- include('components/header') %>
+
+    <% const bannerPic = (typeof backgroundImage !== 'undefined' && backgroundImage) || collection.bgImage || collection.image || ''; %>
+
+    <!-- FULL-WIDTH WIDE COLLECTION BANNER -->
+    <section class="section-container" style="margin-top: 15px; margin-bottom: 18px;">
+        <div style="position: relative; width: 100%; height: 340px; border-radius: 14px; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,0.12); background: #001f3f;">
+            <% if (bannerPic) { %>
+                <img src="<%= bannerPic %>" alt="<%= collection.name %>" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.72;">
+            <% } %>
+
+            <div style="position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 20px; background: radial-gradient(circle, rgba(0,0,0,0.22) 0%, rgba(0,0,0,0.62) 100%);">
+                <h1 style="color: #ffffff; font-size: 52px; font-weight: 900; letter-spacing: 3px; text-transform: uppercase; text-shadow: 0 4px 15px rgba(0,0,0,0.5); margin: 0;">
+                    <%= collection.name %>
+                </h1>
+            </div>
+        </div>
+    </section>
+
+    <!-- COLLECTION TITLE & PRODUCTS GRID -->
+    <section id="collection-products" class="section-container" style="margin-top: 10px;">
+        <div class="section-header" style="margin-bottom: 16px;">
+            <h3 style="text-transform: uppercase; font-size: 20px; letter-spacing: 0.5px;">
+                <%= collection.name %> <span style="font-size: 13px; color: #64748b; font-weight: 500; text-transform: none;">(<%= products.length %> items)</span>
+            </h3>
+        </div>
+
+        <% if (products.length > 0) { %>
+            <div class="products-grid">
+                <% products.forEach((product, idx) => {
+                    const pid = product.id || ('col-prod-' + idx + '-' + String(product.name || '').toLowerCase().replace(/[^a-z0-9]+/g, '-'));
+                    const numPrice = Number(String(product.price || '').replace(/[^0-9.]/g, ''));
+                    const numOldPrice = Number(String(product.oldPrice || '').replace(/[^0-9.]/g, ''));
+                    const discountPct = (numOldPrice > numPrice && numPrice > 0)
+                        ? Math.round(((numOldPrice - numPrice) / numOldPrice) * 100)
+                        : 0;
+                    const rawGallery = Array.isArray(product.gallery) && product.gallery.length > 0
+                        ? product.gallery
+                        : [product.image];
+                    const cardGallery = Array.from(
+                        new Set(rawGallery.map(u => String(u || '').trim()).filter(Boolean))
+                    );
+                    const mainCardImg = cardGallery[0] || product.image || '';
+                %>
+                    <div class="product-card"
+                         data-product-id="<%= pid %>"
+                         data-product-name="<%= product.name %>"
+                         data-product-price="<%= product.price %>"
+                         data-product-old-price="<%= product.oldPrice || '' %>"
+                         data-product-image="<%= mainCardImg %>"
+                         data-product-rating="<%= product.rating || '4.8' %>"
+                         data-gallery='<%= JSON.stringify(cardGallery) %>'>
+                        <div class="product-media">
+                            <% if (product.badge) { %>
+                                <span class="p-badge <%= product.badgeColor %>"><%= product.badge %></span>
+                            <% } %>
+                            <button type="button" class="wishlist-toggle-btn" title="Add to Wishlist" aria-label="Add to Wishlist">
+                                <i class="fa-regular fa-heart"></i>
+                            </button>
+                            <a href="/product/<%= pid %>" class="product-link" style="display:block; width:100%; height:100%;">
+                                <img src="<%= mainCardImg %>" alt="<%= product.name %>">
+                            </a>
+                            <% if (discountPct > 0) { %>
+                                <span class="discount-pill">-<%= discountPct %>%</span>
+                            <% } %>
+                        </div>
+                        <div class="product-body">
+                            <a href="/product/<%= pid %>" class="product-link">
+                                <h5><%= product.name %></h5>
+                            </a>
+                            <div class="rating">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                                <span><%= product.rating %></span>
+                            </div>
+                            <div class="price">
+                                <span>Rs. <%= product.price %></span>
+                                <% if (product.oldPrice) { %><span class="old-price">Rs. <%= product.oldPrice %></span><% } %>
+                            </div>
+                            <button type="button" class="add-to-cart-btn"><i class="fa-solid fa-cart-shopping"></i> Add to Cart</button>
+                        </div>
+                    </div>
+                <% }) %>
+            </div>
+        <% } else { %>
+            <div class="coming-soon-box">
+                <span class="coming-soon-badge">Coming Soon</span>
+                <div style="margin-bottom: 10px;">
+                    <i class="fa-solid fa-box-open" style="font-size: 36px; color: #001f3f;"></i>
+                </div>
+                <h3 style="color: #001f3f; margin: 0 0 8px 0; font-size: 20px;">Products Coming Soon</h3>
+                <p style="font-size: 13.5px; color: #64748b; margin: 0 0 18px 0; max-width: 440px; margin-left: auto; margin-right: auto;">
+                    We are preparing new items for <strong><%= collection.name %></strong>. Check back soon or explore our other collections.
+                </p>
+                <a href="/collections" class="coming-soon-btn">
+                    <i class="fa-solid fa-layer-group"></i> Explore All Collections
+                </a>
+            </div>
+        <% } %>
+    </section>
+
+    <div id="cartToastNotification" class="cart-toast-notification" role="status" aria-live="polite">
+        <span class="toast-check-icon"><i class="fa-solid fa-check"></i></span>
+        <span id="cartToastMessage">Added to cart</span>
+    </div>
+
+    <%- include('components/footer') %>
+    <%- include('components/login-modal') %>
+
+    <script>
+        (function () {
+            const section = document.getElementById('collection-products');
+            const toastEl = document.getElementById('cartToastNotification');
+            const toastMsgEl = document.getElementById('cartToastMessage');
+            if (!section) return;
+
+            let toastTimer = null;
+            const HOVER_INTERVAL_MS = 950;
+
+            function showCartToast(productName) {
+                if (!toastEl || !toastMsgEl) return;
+                toastMsgEl.textContent = productName
+                    ? `${productName} added to cart`
+                    : 'Added to cart';
+
+                toastEl.classList.add('is-visible');
+                if (toastTimer) clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toastEl.classList.remove('is-visible');
+                }, 2600);
+            }
+
+            function getCardImages(card) {
+                const imgEl = card.querySelector('.product-media img');
+                const fallbackSrc = card.dataset.productImage || (imgEl ? imgEl.getAttribute('src') : '') || '';
+                try {
+                    const parsed = JSON.parse(card.dataset.gallery || '[]');
+                    if (Array.isArray(parsed)) {
+                        const clean = Array.from(new Set(parsed.map(u => String(u || '').trim()).filter(Boolean)));
+                        if (clean.length > 0) return clean;
+                    }
+                } catch (_) {}
+                return fallbackSrc ? [fallbackSrc] : [];
+            }
+
+            function stopCardHoverSlideshow(card) {
+                if (card._hoverTimer) {
+                    clearInterval(card._hoverTimer);
+                    card._hoverTimer = null;
+                }
+                const imgEl = card.querySelector('.product-media img');
+                const images = getCardImages(card);
+                const defaultSrc = card.dataset.productImage || images[0] || '';
+                if (imgEl && defaultSrc && imgEl.getAttribute('src') !== defaultSrc) {
+                    imgEl.src = defaultSrc;
+                }
+            }
+
+            function startCardHoverSlideshow(card) {
+                const imgEl = card.querySelector('.product-media img');
+                if (!imgEl) return;
+
+                const images = getCardImages(card);
+                if (images.length <= 1) return;
+
+                if (!card.dataset.productImage) {
+                    card.dataset.productImage = images[0];
+                }
+
+                stopCardHoverSlideshow(card);
+
+                let idx = 0;
+                card._hoverTimer = setInterval(() => {
+                    idx = (idx + 1) % images.length;
+                    if (imgEl && images[idx]) {
+                        imgEl.src = images[idx];
+                    }
+                }, HOVER_INTERVAL_MS);
+            }
+
+            section.querySelectorAll('.product-card').forEach((card) => {
+                card.addEventListener('mouseenter', () => startCardHoverSlideshow(card));
+                card.addEventListener('mouseleave', () => stopCardHoverSlideshow(card));
+            });
+
+            section.querySelectorAll('.add-to-cart-btn').forEach((btn) => {
+                btn.addEventListener('click', function () {
+                    const card = btn.closest('.product-card');
+                    const productName = card ? card.dataset.productName : '';
+
+                    if (btn._resetTimer) clearTimeout(btn._resetTimer);
+                    btn.classList.add('is-added');
+                    btn.innerHTML = '<i class="fa-solid fa-check"></i> Added';
+
+                    showCartToast(productName);
+
+                    btn._resetTimer = setTimeout(() => {
+                        btn.classList.remove('is-added');
+                        btn.innerHTML = '<i class="fa-solid fa-cart-shopping"></i> Add to Cart';
+                    }, 1500);
+                });
+            });
+        })();
+    </script>
+    <script src="/script.js"></script>
+</body>
+</html>

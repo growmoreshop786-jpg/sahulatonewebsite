@@ -1,0 +1,408 @@
+<!-- CATEGORIES SINGLE-LINE CAROUSEL WITH < > CONTROLS, STEP AUTO-MOVE & POP-UP HOVER LIFT -->
+<style>
+    #categoriesWrapper.categories-wrapper,
+    #categoriesWrapper.categories-wrapper *,
+    #categoriesWrapper.categories-wrapper *::before,
+    #categoriesWrapper.categories-wrapper *::after {
+        box-sizing: border-box;
+    }
+
+    #categoriesWrapper.categories-wrapper {
+        margin: 18px 2.5%;
+        width: auto;
+        max-width: none;
+        background-color: transparent;
+        border: none;
+        border-radius: 0;
+        padding: 4px 0;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        position: relative;
+        box-shadow: none;
+    }
+
+    #categoriesWrapper .cat-top-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-left: 12px;
+        border-left: 4px solid #FED000;
+    }
+
+    #categoriesWrapper .cat-title {
+        margin: 0;
+        font-size: 24px;
+        font-weight: 800;
+        color: var(--navy-blue, #001f3f);
+        line-height: 1.2;
+    }
+
+    #categoriesWrapper .cat-title span {
+        color: #0A327E;
+    }
+
+    #categoriesWrapper .cat-carousel-row {
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 10px;
+        position: relative;
+    }
+
+    #categoriesWrapper .categories-section {
+        flex: 1 1 0;
+        min-width: 0;
+        width: 100%;
+        margin: 0;
+        padding: 16px 4px 10px 4px;
+        background: transparent;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        align-items: flex-start;
+        gap: 14px;
+        overflow-x: hidden;
+        overflow-y: visible;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+
+    #categoriesWrapper .categories-section::-webkit-scrollbar {
+        display: none;
+    }
+
+    /* 8 categories fit evenly across the visible track width */
+    #categoriesWrapper .category-item {
+        text-decoration: none;
+        text-align: center;
+        cursor: pointer;
+        flex: 0 0 calc((100% - (7 * 14px)) / 8);
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+        z-index: 1;
+        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Hover par poora category item smoothly thora upar aur bahar niklega */
+    #categoriesWrapper .category-item:hover {
+        transform: translateY(-8px) scale(1.04);
+        z-index: 4;
+    }
+
+    #categoriesWrapper .cat-thumb-circle {
+        width: 92px;
+        height: 92px;
+        border-radius: 50%;
+        background-color: #ffffff;
+        border: 1.5px solid #cbd5e1;
+        margin-bottom: 10px;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        box-shadow: 0 4px 10px rgba(0, 31, 63, 0.06);
+    }
+
+    #categoriesWrapper .cat-thumb-circle img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    #categoriesWrapper .cat-thumb-circle i {
+        font-size: 36px;
+        color: var(--navy-blue, #001f3f);
+        transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #categoriesWrapper .category-item:hover .cat-thumb-circle {
+        background-color: var(--navy-blue, #001f3f);
+        border-color: #FED000;
+        box-shadow: 0 14px 24px rgba(0, 31, 63, 0.22), 0 0 0 3px rgba(254, 208, 0, 0.35);
+    }
+
+    #categoriesWrapper .category-item:hover .cat-thumb-circle i {
+        color: var(--accent-yellow, #FED000);
+    }
+
+    #categoriesWrapper .category-item p {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 700;
+        color: #0f172a;
+        line-height: 1.35;
+        letter-spacing: 0.1px;
+        width: 100%;
+        word-wrap: break-word;
+        transition: color 0.2s ease;
+    }
+
+    #categoriesWrapper .category-item:hover p {
+        color: var(--navy-blue, #001f3f);
+    }
+
+    #categoriesWrapper .cat-scroll-btn {
+        flex: 0 0 38px;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        border: 1px solid #cbd5e1;
+        background-color: #ffffff;
+        color: var(--navy-blue, #001f3f);
+        display: inline-flex !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 14px;
+        transition: all 0.2s ease;
+        z-index: 5;
+        box-shadow: 0 3px 8px rgba(0, 31, 63, 0.08);
+    }
+
+    #categoriesWrapper .cat-scroll-btn:hover {
+        background-color: var(--navy-blue, #001f3f);
+        color: var(--accent-yellow, #FED000);
+        border-color: var(--navy-blue, #001f3f);
+        transform: scale(1.06);
+    }
+
+    @media (max-width: 1024px) {
+        #categoriesWrapper .category-item {
+            flex: 0 0 calc((100% - (5 * 14px)) / 6);
+        }
+
+        #categoriesWrapper .cat-thumb-circle {
+            width: 84px;
+            height: 84px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        #categoriesWrapper.categories-wrapper {
+            margin: 14px 2.5%;
+        }
+
+        #categoriesWrapper .category-item {
+            flex: 0 0 calc((100% - (3 * 10px)) / 4);
+        }
+
+        #categoriesWrapper .cat-thumb-circle {
+            width: 74px;
+            height: 74px;
+        }
+
+        #categoriesWrapper .cat-thumb-circle i {
+            font-size: 30px;
+        }
+
+        #categoriesWrapper .category-item p {
+            font-size: 12.5px;
+        }
+    }
+</style>
+
+<section id="categoriesWrapper" class="categories-wrapper">
+    <div class="cat-top-header">
+        <h3 class="cat-title">Shop By <span>Categories</span></h3>
+    </div>
+
+    <div class="cat-carousel-row">
+        <button type="button" class="cat-scroll-btn cat-prev" id="catScrollLeft" aria-label="Scroll categories left">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+
+        <div class="categories-section" id="categoriesTrack">
+            <% if (typeof collections !== 'undefined' && collections.length > 0) { %>
+                <% collections.forEach(col => { %>
+                    <a href="/collection/<%= col.id %>" class="category-item" style="text-decoration: none;">
+                        <span class="cat-thumb-circle">
+                            <% if (col.image) { %>
+                                <img src="<%= col.image %>" alt="<%= col.name %>" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';">
+                                <i class="fa-solid <%= col.icon || 'fa-box' %>" style="display:none;"></i>
+                            <% } else { %>
+                                <i class="fa-solid <%= col.icon || 'fa-box' %>"></i>
+                            <% } %>
+                        </span>
+                        <p><%= col.name %></p>
+                    </a>
+                <% }) %>
+            <% } else { %>
+                <a href="/collection/mobiles-accessories" class="category-item" style="text-decoration: none;">
+                    <span class="cat-thumb-circle"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=300&q=80" alt="Mobiles & Accessories"></span>
+                    <p>Mobiles &amp; Accessories</p>
+                </a>
+                <a href="/collection/laptops-computers" class="category-item" style="text-decoration: none;">
+                    <span class="cat-thumb-circle"><img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=300&q=80" alt="Laptops & Computers"></span>
+                    <p>Laptops &amp; Computers</p>
+                </a>
+                <a href="/collection/audio-wearables" class="category-item" style="text-decoration: none;">
+                    <span class="cat-thumb-circle"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=300&q=80" alt="Audio & Wearables"></span>
+                    <p>Audio &amp; Wearables</p>
+                </a>
+                <a href="/collection/home-appliances" class="category-item" style="text-decoration: none;">
+                    <span class="cat-thumb-circle"><img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=300&q=80" alt="Home Appliances"></span>
+                    <p>Home Appliances</p>
+                </a>
+                <a href="/collection/smart-gadgets" class="category-item" style="text-decoration: none;">
+                    <span class="cat-thumb-circle"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=300&q=80" alt="Smart Gadgets"></span>
+                    <p>Smart Gadgets</p>
+                </a>
+                <a href="/collection/beauty-personal-care" class="category-item" style="text-decoration: none;">
+                    <span class="cat-thumb-circle"><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=300&q=80" alt="Beauty & Personal Care"></span>
+                    <p>Beauty &amp; Personal Care</p>
+                </a>
+                <a href="/collection/fashion-lifestyle" class="category-item" style="text-decoration: none;">
+                    <span class="cat-thumb-circle"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=300&q=80" alt="Fashion & Lifestyle"></span>
+                    <p>Fashion &amp; Lifestyle</p>
+                </a>
+                <a href="/collection/toys-games" class="category-item" style="text-decoration: none;">
+                    <span class="cat-thumb-circle"><img src="https://images.unsplash.com/photo-1558060370-d644479cb6f7?auto=format&fit=crop&w=300&q=80" alt="Toys & Games"></span>
+                    <p>Toys &amp; Games</p>
+                </a>
+                <a href="/collection/bags-accessories" class="category-item" style="text-decoration: none;">
+                    <span class="cat-thumb-circle"><img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=300&q=80" alt="Bags & Accessories"></span>
+                    <p>Bags &amp; Accessories</p>
+                </a>
+                <a href="/collection/gifts-more" class="category-item" style="text-decoration: none;">
+                    <span class="cat-thumb-circle"><img src="https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=300&q=80" alt="Gifts & More"></span>
+                    <p>Gifts &amp; More</p>
+                </a>
+            <% } %>
+        </div>
+
+        <button type="button" class="cat-scroll-btn cat-next" id="catScrollRight" aria-label="Scroll categories right">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+    </div>
+</section>
+
+<script>
+    (function () {
+        const wrapper = document.getElementById('categoriesWrapper');
+        const track = document.getElementById('categoriesTrack');
+        const prevBtn = document.getElementById('catScrollLeft');
+        const nextBtn = document.getElementById('catScrollRight');
+
+        if (!track || !prevBtn || !nextBtn) return;
+
+        const AUTO_STEP_MS = 2200;
+        let autoTimer = null;
+        let isHovered = false;
+        let isAnimating = false;
+
+        function getStepWidth() {
+            const firstItem = track.querySelector('.category-item');
+            if (!firstItem) return 150;
+            const style = window.getComputedStyle(track);
+            const gap = parseFloat(style.gap || style.columnGap || '14') || 14;
+            return firstItem.getBoundingClientRect().width + gap;
+        }
+
+        function moveNextStep() {
+            if (isAnimating) return;
+            const items = track.querySelectorAll('.category-item');
+            if (items.length <= 1) return;
+
+            isAnimating = true;
+            const step = getStepWidth();
+            const firstItem = items[0];
+
+            firstItem.style.transition = 'margin-left 0.45s ease, opacity 0.45s ease';
+            firstItem.style.marginLeft = `-${step}px`;
+            firstItem.style.opacity = '0.35';
+
+            setTimeout(() => {
+                firstItem.style.transition = 'none';
+                firstItem.style.marginLeft = '0px';
+                firstItem.style.opacity = '1';
+                track.appendChild(firstItem);
+
+                void track.offsetWidth;
+                isAnimating = false;
+            }, 460);
+        }
+
+        function movePrevStep() {
+            if (isAnimating) return;
+            const items = track.querySelectorAll('.category-item');
+            if (items.length <= 1) return;
+
+            isAnimating = true;
+            const step = getStepWidth();
+            const lastItem = items[items.length - 1];
+
+            lastItem.style.transition = 'none';
+            lastItem.style.marginLeft = `-${step}px`;
+            lastItem.style.opacity = '0.35';
+            track.insertBefore(lastItem, items[0]);
+
+            void track.offsetWidth;
+
+            lastItem.style.transition = 'margin-left 0.45s ease, opacity 0.45s ease';
+            lastItem.style.marginLeft = '0px';
+            lastItem.style.opacity = '1';
+
+            setTimeout(() => {
+                lastItem.style.transition = '';
+                lastItem.style.marginLeft = '';
+                lastItem.style.opacity = '';
+                isAnimating = false;
+            }, 460);
+        }
+
+        function startAuto() {
+            stopAuto();
+            if (isHovered) return;
+            autoTimer = setInterval(() => {
+                if (!isHovered && !isAnimating) {
+                    moveNextStep();
+                }
+            }, AUTO_STEP_MS);
+        }
+
+        function stopAuto() {
+            if (autoTimer) {
+                clearInterval(autoTimer);
+                autoTimer = null;
+            }
+        }
+
+        prevBtn.addEventListener('click', function () {
+            movePrevStep();
+            startAuto();
+        });
+
+        nextBtn.addEventListener('click', function () {
+            moveNextStep();
+            startAuto();
+        });
+
+        if (wrapper) {
+            wrapper.addEventListener('mouseenter', function () {
+                isHovered = true;
+                stopAuto();
+            });
+
+            wrapper.addEventListener('mouseleave', function () {
+                isHovered = false;
+                startAuto();
+            });
+        }
+
+        startAuto();
+    })();
+</script>

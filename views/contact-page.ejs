@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Sahulat One</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/header-nav.css">
+    <link rel="stylesheet" href="/css/pages-sections.css">
+</head>
+<body>
+
+    <%- include('components/header') %>
+
+    <!-- FULL-WIDTH WIDE CONTACT US BANNER -->
+    <section class="section-container" style="margin-top: 15px; margin-bottom: 18px;">
+        <div style="position: relative; width: 100%; height: 340px; border-radius: 14px; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,0.12); background: #0a0f1d;">
+            <img src="https://images.unsplash.com/photo-1534536281715-e28d76689b4d?auto=format&fit=crop&q=80&w=1400" alt="Contact Us Banner" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.65;">
+            <div style="position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 20px; background: radial-gradient(circle, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.65) 100%);">
+                <span class="badge-welcome" style="margin-bottom: 10px;">24/7 CUSTOMER SUPPORT</span>
+                <h1 style="color: white; font-size: 50px; font-weight: 900; letter-spacing: 3px; text-transform: uppercase; text-shadow: 0 4px 15px rgba(0,0,0,0.5); margin: 0;">
+                    CONTACT US
+                </h1>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-container" style="min-height: 45vh; margin-top: 10px;">
+        <div style="display: grid; grid-template-columns: 1fr 1.5fr; gap: 25px;">
+
+            <!-- CONTACT INFO -->
+            <div style="background: #001f3f; color: white; padding: 30px; border-radius: 12px;">
+                <h3 style="font-size: 22px; margin-bottom: 10px; color: #FED000;">Get In Touch</h3>
+                <p style="font-size: 13px; color: #ddd; margin-bottom: 25px;">Have a question about an order or product? Reach out to us anytime!</p>
+
+                <div style="margin-bottom: 18px; display: flex; align-items: center; gap: 12px;">
+                    <i class="fa-solid fa-phone" style="color: #FED000; font-size: 18px;"></i>
+                    <div>
+                        <small style="color: #bbb;">Phone / WhatsApp</small><br>
+                        <strong>0371-019 39 36</strong>
+                    </div>
+                </div>
+                <div style="margin-bottom: 18px; display: flex; align-items: center; gap: 12px;">
+                    <i class="fa-solid fa-envelope" style="color: #FED000; font-size: 18px;"></i>
+                    <div>
+                        <small style="color: #bbb;">Email Address</small><br>
+                        <strong>sahulatone@gmail.com</strong>
+                    </div>
+                </div>
+                <div style="margin-bottom: 18px; display: flex; align-items: center; gap: 12px;">
+                    <i class="fa-solid fa-location-dot" style="color: #FED000; font-size: 18px;"></i>
+                    <div>
+                        <small style="color: #bbb;">Head Office</small><br>
+                        <strong>Peshawar, Pakistan</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CONTACT FORM -->
+            <div style="background: white; padding: 30px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+                <div class="section-header" style="margin-bottom: 20px;">
+                    <h3>Send Us a Message</h3>
+                </div>
+
+                <% if (typeof sent !== 'undefined' && sent) { %>
+                    <div style="background: #d4edda; color: #155724; border: 1px solid #c3e6cb; padding: 13px 15px; border-radius: 8px; margin-bottom: 16px; font-size: 13.5px; font-weight: 700; display: flex; align-items: center; gap: 9px;">
+                        <i class="fa-solid fa-circle-check" style="font-size: 16px;"></i>
+                        <span>Thank you! Your message has been sent successfully. We will get back to you soon.</span>
+                    </div>
+                <% } %>
+
+                <% if (typeof error !== 'undefined' && error) { %>
+                    <div style="background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; padding: 13px 15px; border-radius: 8px; margin-bottom: 16px; font-size: 13.5px; font-weight: 700; display: flex; align-items: center; gap: 9px;">
+                        <i class="fa-solid fa-circle-exclamation" style="font-size: 16px;"></i>
+                        <span><%= error %></span>
+                    </div>
+                <% } %>
+
+                <form action="/contact" method="POST">
+                    <label style="font-size: 13px; font-weight: 600;">Your Name:</label>
+                    <input type="text" name="name" placeholder="Enter your full name" required style="width: 100%; padding: 10px; margin: 6px 0 15px 0; border: 1px solid #ccc; border-radius: 6px;">
+
+                    <label style="font-size: 13px; font-weight: 600;">Phone or Email:</label>
+                    <input type="text" name="contact" placeholder="e.g. 0300-1234567 or email@example.com" required style="width: 100%; padding: 10px; margin: 6px 0 15px 0; border: 1px solid #ccc; border-radius: 6px;">
+
+                    <label style="font-size: 13px; font-weight: 600;">Message:</label>
+                    <textarea name="message" rows="4" placeholder="Write your message here..." required style="width: 100%; padding: 10px; margin: 6px 0 15px 0; border: 1px solid #ccc; border-radius: 6px; font-family: inherit;"></textarea>
+
+                    <button type="submit" class="shop-now-btn" style="border: none; cursor: pointer; padding: 12px 25px;">
+                        <i class="fa-solid fa-paper-plane"></i> Send Message
+                    </button>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <%- include('components/footer') %>
+
+    <script src="/script.js"></script>
+</body>
+</html>

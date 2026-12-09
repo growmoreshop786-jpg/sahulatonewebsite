@@ -1,0 +1,199 @@
+<!-- TWO FEATURE BANNERS UNDER BEST SELLERS (BUNDLES & TRADE IN) -->
+<style>
+    #featureBanners.dual-banner-section,
+    #featureBanners.dual-banner-section *,
+    #featureBanners.dual-banner-section *::before,
+    #featureBanners.dual-banner-section *::after {
+        box-sizing: border-box;
+    }
+
+    #featureBanners.dual-banner-section {
+        margin: 26px 2.5%;
+        width: auto;
+        background-color: #ffffff;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+    }
+
+    #featureBanners .promo-banner-card {
+        position: relative;
+        height: 215px;
+        border-radius: 22px;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        background-color: #001f3f;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 8px 22px rgba(0, 31, 63, 0.08);
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    #featureBanners .promo-banner-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 14px 28px rgba(0, 31, 63, 0.14);
+    }
+
+    #featureBanners .promo-banner-card img.banner-bg-img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 1;
+        transition: transform 0.35s ease;
+    }
+
+    #featureBanners .promo-banner-card:hover img.banner-bg-img {
+        transform: scale(1.03);
+    }
+
+    #featureBanners .banner-overlay {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        background: linear-gradient(
+            90deg,
+            rgba(0, 18, 41, 0.86) 0%,
+            rgba(0, 31, 63, 0.62) 52%,
+            rgba(0, 31, 63, 0.22) 100%
+        );
+    }
+
+    #featureBanners .banner-content {
+        position: relative;
+        z-index: 3;
+        padding: 28px 34px;
+        max-width: 82%;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+
+    #featureBanners .banner-kicker {
+        font-size: 11.5px;
+        font-weight: 800;
+        letter-spacing: 1.4px;
+        text-transform: uppercase;
+        color: #FED000;
+    }
+
+    #featureBanners .banner-heading {
+        margin: 2px 0 12px 0;
+        font-size: 32px;
+        font-weight: 800;
+        color: #ffffff;
+        line-height: 1.15;
+        letter-spacing: -0.4px;
+    }
+
+    #featureBanners .banner-pill-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background-color: #ffffff;
+        color: #001f3f;
+        border: 1.5px solid #ffffff;
+        border-radius: 9999px;
+        padding: 10px 22px;
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+        transition: all 0.2s ease;
+    }
+
+    #featureBanners .banner-pill-btn:hover {
+        background-color: #FED000;
+        border-color: #FED000;
+        color: #001f3f;
+        transform: translateY(-1px);
+    }
+
+    #featureBanners .banner-pill-btn i {
+        font-size: 13px;
+        transition: transform 0.2s ease;
+    }
+
+    #featureBanners .banner-pill-btn:hover i {
+        transform: translateX(3px);
+    }
+
+    @media (max-width: 960px) {
+        #featureBanners.dual-banner-section {
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        #featureBanners .promo-banner-card {
+            height: 195px;
+        }
+
+        #featureBanners .banner-heading {
+            font-size: 27px;
+        }
+    }
+
+    @media (max-width: 600px) {
+        #featureBanners.dual-banner-section {
+            margin: 20px 2.5%;
+        }
+
+        #featureBanners .promo-banner-card {
+            height: 175px;
+            border-radius: 18px;
+        }
+
+        #featureBanners .banner-content {
+            padding: 20px 22px;
+        }
+
+        #featureBanners .banner-heading {
+            font-size: 23px;
+            margin-bottom: 10px;
+        }
+
+        #featureBanners .banner-pill-btn {
+            padding: 8px 18px;
+            font-size: 13px;
+        }
+    }
+</style>
+
+<section id="featureBanners" class="dual-banner-section">
+    <!-- BANNER 1: BUNDLES -->
+    <div class="promo-banner-card">
+        <img
+            src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=900"
+            alt="Save on the set"
+            class="banner-bg-img"
+        >
+        <div class="banner-overlay"></div>
+        <div class="banner-content">
+            <span class="banner-kicker">BUNDLES</span>
+            <h2 class="banner-heading">Save on the set</h2>
+            <a href="/collections" class="banner-pill-btn">
+                Shop bundles <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- BANNER 2: TRADE IN -->
+    <div class="promo-banner-card">
+        <img
+            src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&q=80&w=900"
+            alt="Upgrade for less"
+            class="banner-bg-img"
+        >
+        <div class="banner-overlay"></div>
+        <div class="banner-content">
+            <span class="banner-kicker">TRADE IN</span>
+            <h2 class="banner-heading">Upgrade for less</h2>
+            <a href="/deals" class="banner-pill-btn">
+                Shop deals <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</section>

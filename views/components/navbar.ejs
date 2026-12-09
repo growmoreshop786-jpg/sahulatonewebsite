@@ -1,0 +1,138 @@
+<!-- NAVIGATION BAR (CAPSULE / PILL SHAPE MATCHING HERO BANNER WIDTH) -->
+<style>
+    .nav-bar,
+    .nav-bar *,
+    .nav-bar *::before,
+    .nav-bar *::after {
+        box-sizing: border-box;
+    }
+
+    .nav-bar {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        margin: 14px 2.5% 0 2.5%;
+        border-radius: 9999px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow: 0 8px 24px rgba(0, 31, 63, 0.16);
+        padding: 4px 18px;
+        overflow: visible;
+    }
+
+    .nav-bar .nav-links {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        margin-left: 0;
+    }
+
+    .nav-bar .nav-links > li > a {
+        border-radius: 9999px;
+        padding: 10px 18px;
+    }
+
+    .nav-bar .nav-links > li.active > a {
+        border-radius: 9999px;
+    }
+
+    .nav-bar .dropdown-col-link {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .nav-bar .nav-col-thumb {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 1px solid #cbd5e1;
+        background: #ffffff;
+        flex-shrink: 0;
+        display: inline-block;
+    }
+
+    .nav-bar .dropdown-col-link.is-selected {
+        background: #001f3f;
+        color: #FED000;
+        font-weight: 700;
+    }
+
+    .nav-bar .dropdown-col-link.is-selected .nav-col-thumb {
+        border-color: #FED000;
+    }
+
+    @media (max-width: 768px) {
+        .nav-bar {
+            margin: 10px 2.5% 0 2.5%;
+            border-radius: 24px;
+            padding: 6px 12px;
+        }
+    }
+</style>
+
+<nav class="nav-bar" id="mainNavBar" aria-label="Main Navigation">
+    <ul class="nav-links">
+        <li class="<%= typeof activePage !== 'undefined' && activePage === 'home' ? 'active' : '' %>">
+            <a href="/"><i class="fa-solid fa-house"></i> Home</a>
+        </li>
+
+        <!-- COLLECTIONS SLIDE-DOWN DROPDOWN -->
+        <li class="dropdown-item <%= typeof activePage !== 'undefined' && activePage === 'collections' ? 'active' : '' %>">
+            <a href="/collections" class="dropdown-toggle">
+                <i class="fa-solid fa-grip"></i> Collections <i class="fa-solid fa-chevron-down arrow-icon"></i>
+            </a>
+            <div class="collections-dropdown-slider">
+                <% if (typeof collections !== 'undefined' && collections.length > 0) { %>
+                    <% collections.forEach(col => { %>
+                        <a href="/collection/<%= col.id %>" class="dropdown-col-link" data-col-id="<%= col.id %>">
+                            <% if (col.image) { %>
+                                <img src="<%= col.image %>" alt="<%= col.name %>" class="nav-col-thumb" onerror="this.style.display='none'">
+                            <% } else { %>
+                                <i class="fa-solid <%= col.icon || 'fa-box' %>" style="width: 28px; text-align: center; color: #001f3f; font-size: 15px;"></i>
+                            <% } %>
+                            <span><%= col.name %></span>
+                        </a>
+                    <% }) %>
+                <% } %>
+                <a href="/collections" class="dropdown-view-all">
+                    View All Collections <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </li>
+
+        <li class="<%= typeof activePage !== 'undefined' && activePage === 'best-sellers' ? 'active' : '' %>">
+            <a href="/best-sellers"><i class="fa-solid fa-star"></i> Best Sellers</a>
+        </li>
+        <li class="<%= typeof activePage !== 'undefined' && activePage === 'deals' ? 'active' : '' %>">
+            <a href="/deals"><i class="fa-solid fa-tags"></i> Deals</a>
+        </li>
+        <li class="<%= typeof activePage !== 'undefined' && activePage === 'about' ? 'active' : '' %>">
+            <a href="/about"><i class="fa-solid fa-circle-info"></i> About Us</a>
+        </li>
+        <li class="<%= typeof activePage !== 'undefined' && activePage === 'contact' ? 'active' : '' %>">
+            <a href="/contact"><i class="fa-solid fa-envelope"></i> Contact Us</a>
+        </li>
+    </ul>
+</nav>
+
+<script>
+    (function () {
+        const colLinks = document.querySelectorAll('#mainNavBar .dropdown-col-link');
+        if (!colLinks.length) return;
+
+        const currentPath = window.location.pathname || '';
+        colLinks.forEach((link) => {
+            const href = link.getAttribute('href') || '';
+            if (href && currentPath === href) {
+                link.classList.add('is-selected');
+            }
+
+            link.addEventListener('click', () => {
+                colLinks.forEach((item) => item.classList.remove('is-selected'));
+                link.classList.add('is-selected');
+            });
+        });
+    })();
+</script>

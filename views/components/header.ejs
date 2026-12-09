@@ -1,0 +1,706 @@
+<!-- HEADER SEARCH BAR STYLING -->
+<style>
+    .main-header i[class*="fa-"],
+    .top-bar i[class*="fa-"],
+    .important-notice-overlay i[class*="fa-"],
+    nav i[class*="fa-"],
+    .navbar i[class*="fa-"] {
+        font-family: "Font Awesome 6 Free", "Font Awesome 6 Brands" !important;
+        font-style: normal;
+    }
+
+    /* Ensure Collections dropdown opens ABOVE banner & page sections */
+    .top-bar,
+    .main-header,
+    nav,
+    .navbar,
+    .nav-bar,
+    .main-nav,
+    .nav-container,
+    .nav-links,
+    .nav-menu,
+    .nav-item,
+    .dropdown,
+    .nav-dropdown,
+    .collections-dropdown,
+    .has-dropdown {
+        overflow: visible !important;
+    }
+
+    .top-bar {
+        position: relative;
+        z-index: 2500;
+    }
+
+    .main-header {
+        position: relative;
+        z-index: 2600;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 32px !important;
+    }
+
+    nav,
+    .navbar,
+    .nav-bar,
+    .main-nav {
+        position: relative;
+        z-index: 3000 !important;
+    }
+
+    .dropdown-menu,
+    .dropdown-content,
+    .mega-menu,
+    .sub-menu,
+    .collections-menu,
+    .nav-dropdown-menu,
+    [class*="dropdown"] > ul,
+    [class*="dropdown"] > div:not(.header-search-dropdown) {
+        position: absolute;
+        z-index: 3500 !important;
+    }
+
+    .header-search-wrapper {
+        position: relative !important;
+        flex: 1 1 auto !important;
+        width: 100% !important;
+        max-width: 780px !important;
+        min-width: 280px !important;
+    }
+
+    #headerSearchForm.search-container {
+        width: 100% !important;
+        max-width: none !important;
+        height: 54px !important;
+        display: flex !important;
+        align-items: center !important;
+        background-color: #ffffff;
+        border: 2px solid #001f3f;
+        border-radius: 9999px;
+        overflow: hidden;
+        box-shadow: 0 3px 10px rgba(0, 31, 63, 0.06);
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    #headerSearchForm.search-container:focus-within {
+        border-color: #001f3f;
+        box-shadow: 0 0 0 3px rgba(254, 208, 0, 0.35);
+    }
+
+    #headerSearchForm.search-container input {
+        flex: 1 1 auto !important;
+        width: 100% !important;
+        height: 100% !important;
+        border: none;
+        outline: none;
+        background: transparent;
+        padding: 0 20px 0 26px;
+        font-size: 16px;
+        font-weight: 500;
+        color: #0f172a;
+    }
+
+    #headerSearchForm.search-container input::placeholder {
+        color: #64748b;
+        font-size: 15px;
+    }
+
+    #headerSearchForm.search-container button {
+        flex: 0 0 72px !important;
+        width: 72px !important;
+        height: 100% !important;
+        border: none;
+        background-color: #001f3f;
+        color: #ffffff;
+        font-size: 18px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    #headerSearchForm.search-container button:hover {
+        background-color: #FED000;
+        color: #001f3f;
+    }
+
+    .header-search-dropdown {
+        display: none;
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 0;
+        right: 0;
+        background: #ffffff;
+        border: 2px solid #001f3f;
+        border-radius: 14px;
+        box-shadow: 0 16px 36px rgba(0, 31, 63, 0.18);
+        max-height: 380px;
+        overflow-y: auto;
+        z-index: 3600;
+    }
+
+    .header-search-dropdown.is-open {
+        display: block;
+    }
+
+    .header-search-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 14px;
+        text-decoration: none;
+        color: #0f172a;
+        border-bottom: 1px solid #f1f5f9;
+        transition: background-color 0.15s ease;
+    }
+
+    .header-search-item:last-child {
+        border-bottom: none;
+    }
+
+    .header-search-item:hover {
+        background-color: #fffbeb;
+    }
+
+    .header-search-item-left {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        min-width: 0;
+    }
+
+    .header-search-item img {
+        width: 44px;
+        height: 44px;
+        object-fit: cover;
+        border-radius: 8px;
+        border: 1px solid #e2e8f0;
+        flex-shrink: 0;
+    }
+
+    .header-search-title {
+        font-size: 14px;
+        font-weight: 700;
+        color: #001f3f;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .header-search-sub {
+        font-size: 12px;
+        color: #64748b;
+    }
+
+    .header-search-price {
+        font-size: 13.5px;
+        font-weight: 800;
+        color: #001f3f;
+        background: #FED000;
+        padding: 4px 10px;
+        border-radius: 9999px;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+
+    .header-search-empty {
+        padding: 14px 16px;
+        font-size: 13.5px;
+        color: #64748b;
+        text-align: center;
+    }
+
+    /* TOP BAR MARQUEE / DIRECTION & SPEED STYLES */
+    .top-bar.is-important-alert {
+        background: linear-gradient(90deg, #b91c1c, #dc2626, #b91c1c) !important;
+        color: #ffffff !important;
+        border-bottom: 2px solid #FED000;
+        padding-top: 9px;
+        padding-bottom: 9px;
+    }
+
+    .top-bar.is-important-alert .top-bar-ticker-item {
+        font-size: 13.5px;
+        font-weight: 700;
+        letter-spacing: 0.2px;
+    }
+
+    .top-bar-marquee-wrap {
+        width: 100%;
+        overflow: hidden;
+        white-space: nowrap;
+        position: relative;
+    }
+
+    .top-bar-track {
+        display: inline-flex;
+        align-items: center;
+        gap: 24px;
+        min-width: 200%;
+        will-change: transform;
+    }
+
+    .top-bar-group {
+        display: inline-flex;
+        align-items: center;
+        justify-content: space-around;
+        gap: 24px;
+        min-width: 50%;
+        flex-shrink: 0;
+    }
+
+    .top-bar-track.dir-left {
+        animation-name: tickerScrollLeft;
+        animation-timing-function: linear;
+        animation-iteration-count: infinite;
+    }
+
+    .top-bar-track.dir-right {
+        animation-name: tickerScrollRight;
+        animation-timing-function: linear;
+        animation-iteration-count: infinite;
+    }
+
+    .top-bar-track.dir-none {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 18px;
+        min-width: 100%;
+        animation: none !important;
+    }
+
+    .top-bar-marquee-wrap:hover .top-bar-track.dir-left,
+    .top-bar-marquee-wrap:hover .top-bar-track.dir-right {
+        animation-play-state: paused;
+    }
+
+    .top-bar-ticker-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .top-bar-ticker-item i {
+        color: #FED000;
+    }
+
+    /* IMPORTANT NOTICE CENTER POPUP */
+    .important-notice-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 15, 35, 0.68);
+        backdrop-filter: blur(3px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        padding: 16px;
+    }
+
+    .important-notice-card {
+        background: #ffffff;
+        width: 470px;
+        max-width: 100%;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 2px solid #FED000;
+        box-shadow: 0 24px 55px rgba(0, 0, 0, 0.35);
+        animation: noticePopIn 0.25s ease-out;
+    }
+
+    @keyframes noticePopIn {
+        from { opacity: 0; transform: scale(0.92) translateY(10px); }
+        to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .important-notice-header {
+        background: #001f3f;
+        color: #ffffff;
+        padding: 15px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 3px solid #FED000;
+    }
+
+    .important-notice-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 15px;
+        font-weight: 800;
+        color: #FED000;
+        letter-spacing: 0.4px;
+    }
+
+    .important-notice-close-x {
+        background: transparent;
+        border: none;
+        color: #ffffff;
+        font-size: 22px;
+        line-height: 1;
+        cursor: pointer;
+    }
+
+    .important-notice-body {
+        padding: 22px 22px 18px 22px;
+        color: #0f172a;
+        font-size: 15.5px;
+        line-height: 1.65;
+        font-weight: 600;
+    }
+
+    .important-notice-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 10px 12px;
+        background: #fef2f2;
+        border-left: 4px solid #dc2626;
+        border-radius: 8px;
+        margin-bottom: 10px;
+    }
+
+    .important-notice-item i {
+        color: #dc2626;
+        font-size: 18px;
+        margin-top: 3px;
+        flex-shrink: 0;
+    }
+
+    .important-notice-footer {
+        padding: 0 22px 20px 22px;
+        display: flex;
+        justify-content: flex-end;
+    }
+
+    .important-notice-btn {
+        background: #001f3f;
+        color: #ffffff;
+        border: 1.5px solid #001f3f;
+        padding: 10px 24px;
+        border-radius: 9999px;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .important-notice-btn:hover {
+        background: #FED000;
+        color: #001f3f;
+    }
+
+    @keyframes tickerScrollLeft {
+        0% { transform: translateX(0%); }
+        100% { transform: translateX(-50%); }
+    }
+
+    @keyframes tickerScrollRight {
+        0% { transform: translateX(-50%); }
+        100% { transform: translateX(0%); }
+    }
+
+    @media (max-width: 900px) {
+        .main-header {
+            flex-wrap: wrap !important;
+        }
+
+        .header-search-wrapper {
+            order: 3 !important;
+            flex: 1 1 100% !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
+            width: 100% !important;
+        }
+
+        #headerSearchForm.search-container {
+            max-width: 100% !important;
+            min-width: 0 !important;
+            height: 46px !important;
+        }
+
+        #headerSearchForm.search-container button {
+            flex: 0 0 56px !important;
+            width: 56px !important;
+        }
+    }
+</style>
+
+<%
+    const activeBars = (typeof announcementBars !== 'undefined' && Array.isArray(announcementBars))
+        ? announcementBars.filter(b => b && b.isActive !== false && String(b.text || '').trim() !== '')
+        : [];
+    const importantBars = activeBars.filter(b => b.isImportant === true);
+    const hasImportantNotice = importantBars.length > 0;
+    const primaryDirection = activeBars.length > 0 ? (activeBars[0].direction || 'left') : 'left';
+    const primarySpeed = activeBars.length > 0 ? (activeBars[0].speed || 'normal') : 'normal';
+    const speedDurationMap = {
+        'slow': '28s',
+        'normal': '15s',
+        'fast': '7s',
+        'very-fast': '3.5s'
+    };
+    const animDuration = speedDurationMap[primarySpeed] || '15s';
+    const isScrolling = activeBars.length > 0 && (primaryDirection === 'left' || primaryDirection === 'right');
+    const importantSignature = importantBars.map(b => `${b.id}:${b.text}`).join('|');
+
+    const catalogProducts = (typeof products !== 'undefined' && Array.isArray(products)) ? products : [];
+    const catalogCollections = (typeof collections !== 'undefined' && Array.isArray(collections)) ? collections : [];
+    const colLookup = new Map(catalogCollections.map(c => [String(c.id), c.name || '']));
+    const compactCatalog = catalogProducts.map((p) => ({
+        id: p.id,
+        name: p.name || '',
+        price: p.price || '',
+        image: p.image || '',
+        badge: p.badge || '',
+        collectionName: colLookup.get(String(p.collectionId)) || ''
+    }));
+    const currentSearchQ = (typeof searchQuery !== 'undefined' && searchQuery) ? searchQuery : '';
+%>
+
+<!-- TOP BAR -->
+<div class="top-bar <%= hasImportantNotice ? 'is-important-alert' : '' %>">
+    <% if (activeBars.length > 0) { %>
+        <div class="top-bar-marquee-wrap">
+            <div class="top-bar-track dir-<%= primaryDirection %> speed-<%= primarySpeed %>"
+                 <% if (isScrolling) { %>style="animation-duration: <%= animDuration %> !important;"<% } %>>
+                <div class="top-bar-group">
+                    <% activeBars.forEach((bar) => { %>
+                        <span class="top-bar-ticker-item">
+                            <i class="fas <%= bar.icon || 'fa-bullhorn' %>"></i>
+                            <span><%= bar.text %></span>
+                        </span>
+                    <% }) %>
+                </div>
+                <% if (isScrolling) { %>
+                    <div class="top-bar-group" aria-hidden="true">
+                        <% activeBars.forEach((bar) => { %>
+                            <span class="top-bar-ticker-item">
+                                <i class="fas <%= bar.icon || 'fa-bullhorn' %>"></i>
+                                <span><%= bar.text %></span>
+                            </span>
+                        <% }) %>
+                    </div>
+                <% } %>
+            </div>
+        </div>
+    <% } else { %>
+        <div class="top-bar-left">
+            <span><i class="fa-solid fa-truck"></i> Free Delivery All Over Pakistan</span>
+            <span>|</span>
+            <span><i class="fa-solid fa-shield-halved"></i> Secure Payments</span>
+            <span>|</span>
+            <span><i class="fa-solid fa-headset"></i> 24/7 Customer Support</span>
+        </div>
+    <% } %>
+</div>
+
+<% if (hasImportantNotice) { %>
+    <!-- IMPORTANT NOTICE POPUP MODAL -->
+    <div id="importantNoticeModal" class="important-notice-overlay" role="dialog" aria-modal="true" aria-labelledby="importantNoticeHeading" data-notice-sig="<%= encodeURIComponent(importantSignature) %>">
+        <div class="important-notice-card">
+            <div class="important-notice-header">
+                <span class="important-notice-badge" id="importantNoticeHeading">
+                    <i class="fa-solid fa-triangle-exclamation"></i> IMPORTANT NOTICE
+                </span>
+                <button type="button" class="important-notice-close-x" id="closeImportantNoticeX" aria-label="Close notice">&times;</button>
+            </div>
+            <div class="important-notice-body">
+                <% importantBars.forEach((bar) => { %>
+                    <div class="important-notice-item">
+                        <i class="fas <%= bar.icon || 'fa-triangle-exclamation' %>"></i>
+                        <div><%= bar.text %></div>
+                    </div>
+                <% }) %>
+            </div>
+            <div class="important-notice-footer">
+                <button type="button" class="important-notice-btn" id="dismissImportantNoticeBtn">Got It</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            const modal = document.getElementById('importantNoticeModal');
+            if (!modal) return;
+            const sig = modal.getAttribute('data-notice-sig') || '';
+            const storageKey = 'sahulat_dismissed_notice_v1';
+            const dismissedSig = sessionStorage.getItem(storageKey);
+
+            if (dismissedSig !== sig) {
+                modal.style.display = 'flex';
+            }
+
+            function dismissNotice() {
+                modal.style.display = 'none';
+                sessionStorage.setItem(storageKey, sig);
+            }
+
+            const btn = document.getElementById('dismissImportantNoticeBtn');
+            const closeX = document.getElementById('closeImportantNoticeX');
+            if (btn) btn.addEventListener('click', dismissNotice);
+            if (closeX) closeX.addEventListener('click', dismissNotice);
+            modal.addEventListener('click', function (e) {
+                if (e.target === modal) dismissNotice();
+            });
+        })();
+    </script>
+<% } %>
+
+<!-- MAIN HEADER -->
+<header class="main-header">
+    <a href="/" style="text-decoration: none; flex-shrink: 0;">
+        <div class="logo">
+            <img src="/sahulat-logo.png" alt="Sahulat One Logo" class="custom-logo-img">
+        </div>
+    </a>
+
+    <div class="header-search-wrapper" id="headerSearchWrapper">
+        <form class="search-container" action="/search" method="GET" id="headerSearchForm" autocomplete="off">
+            <input type="text" name="q" id="headerSearchInput" value="<%= currentSearchQ %>" placeholder="Search for products...">
+            <button type="submit" aria-label="Search products"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </form>
+        <div class="header-search-dropdown" id="headerSearchDropdown" role="listbox"></div>
+    </div>
+
+    <div class="header-actions" style="flex-shrink: 0;">
+        <div class="action-item" id="loginAction" data-open-login style="cursor: pointer;">
+            <i class="fa-regular fa-user"></i>
+            <div>
+                <span class="small-text">Account</span>
+                <strong id="headerAccountName">Login / Register</strong>
+            </div>
+        </div>
+        <div class="action-item" id="wishlistAction">
+            <div class="icon-badge-container">
+                <i class="fa-regular fa-heart"></i>
+                <span class="badge" id="wishlistBadge">0</span>
+            </div>
+            <div>
+                <span class="small-text">Wishlist</span>
+                <strong id="wishlistCountText">(0)</strong>
+            </div>
+        </div>
+        <div class="action-item" id="cartAction">
+            <div class="icon-badge-container">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="badge" id="cartBadge">0</span>
+            </div>
+            <div>
+                <span class="small-text">Cart</span>
+                <strong id="cartCountText">(0)</strong>
+            </div>
+        </div>
+    </div>
+</header>
+
+<script id="sahulatSearchCatalogData" type="application/json"><%- JSON.stringify(compactCatalog) %></script>
+<script>
+    (function () {
+        const wrapper = document.getElementById('headerSearchWrapper');
+        const form = document.getElementById('headerSearchForm');
+        const input = document.getElementById('headerSearchInput');
+        const dropdown = document.getElementById('headerSearchDropdown');
+        const dataScript = document.getElementById('sahulatSearchCatalogData');
+        if (!wrapper || !form || !input || !dropdown) return;
+
+        let catalog = [];
+        try {
+            catalog = JSON.parse(dataScript ? dataScript.textContent : '[]') || [];
+        } catch (_) {
+            catalog = [];
+        }
+
+        function escapeText(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function renderResults(query, showEmptyState) {
+            const q = String(query || '').trim().toLowerCase();
+            if (!q) {
+                dropdown.classList.remove('is-open');
+                dropdown.innerHTML = '';
+                return;
+            }
+
+            const matches = catalog.filter((item) => {
+                const name = String(item.name || '').toLowerCase();
+                const col = String(item.collectionName || '').toLowerCase();
+                const badge = String(item.badge || '').toLowerCase();
+                return name.includes(q) || col.includes(q) || badge.includes(q);
+            });
+
+            if (matches.length === 0) {
+                if (showEmptyState) {
+                    dropdown.innerHTML = `<div class="header-search-empty">No products found matching "${escapeText(query.trim())}".</div>`;
+                    dropdown.classList.add('is-open');
+                } else {
+                    dropdown.classList.remove('is-open');
+                    dropdown.innerHTML = '';
+                }
+                return;
+            }
+
+            dropdown.innerHTML = matches.slice(0, 8).map((item) => {
+                const imgHtml = item.image
+                    ? `<img src="${escapeText(item.image)}" alt="${escapeText(item.name)}" onerror="this.style.display='none'">`
+                    : '';
+                const subText = item.collectionName || item.badge || 'Sahulat One';
+
+                return `
+                    <a class="header-search-item" href="/product/${encodeURIComponent(item.id)}">
+                        <div class="header-search-item-left">
+                            ${imgHtml}
+                            <div style="min-width:0;">
+                                <div class="header-search-title">${escapeText(item.name)}</div>
+                                <div class="header-search-sub">${escapeText(subText)}</div>
+                            </div>
+                        </div>
+                        <span class="header-search-price">Rs. ${escapeText(item.price)}</span>
+                    </a>
+                `;
+            }).join('');
+
+            dropdown.classList.add('is-open');
+        }
+
+        input.addEventListener('input', function () {
+            renderResults(input.value, false);
+        });
+
+        input.addEventListener('focus', function () {
+            if (String(input.value || '').trim()) {
+                renderResults(input.value, false);
+            }
+        });
+
+        form.addEventListener('submit', function (e) {
+            const q = String(input.value || '').trim();
+            if (!q) {
+                e.preventDefault();
+                dropdown.classList.remove('is-open');
+                return;
+            }
+            renderResults(q, true);
+        });
+
+        document.addEventListener('click', function (e) {
+            if (!wrapper.contains(e.target)) {
+                dropdown.classList.remove('is-open');
+            }
+        });
+    })();
+</script>
+
+<%- include('navbar') %>

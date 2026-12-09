@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Wishlist - Sahulat One</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/header-nav.css">
+    <link rel="stylesheet" href="/css/pages-sections.css">
+    <style>
+        body {
+            background-color: #ffffff;
+        }
+
+        .wishlist-banner {
+            margin: 18px 2.5% 26px 2.5%;
+            background: linear-gradient(135deg, #001f3f 0%, #0A327E 100%);
+            border-radius: 18px;
+            padding: 36px 40px;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            box-shadow: 0 10px 26px rgba(0, 31, 63, 0.14);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .wishlist-banner::after {
+            content: "";
+            position: absolute;
+            right: -40px;
+            bottom: -40px;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: rgba(254, 208, 0, 0.12);
+        }
+
+        .wishlist-banner-left .wl-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: #FED000;
+            color: #001f3f;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 4px 12px;
+            border-radius: 9999px;
+            margin-bottom: 10px;
+        }
+
+        .wishlist-banner-left h1 {
+            margin: 0 0 6px 0;
+            font-size: 30px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .wishlist-banner-left p {
+            margin: 0;
+            font-size: 14.5px;
+            color: #e2e8f0;
+        }
+
+        .wishlist-banner-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 1;
+        }
+
+        .wl-count-box {
+            background-color: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(254, 208, 0, 0.45);
+            border-radius: 12px;
+            padding: 12px 20px;
+            text-align: center;
+        }
+
+        .wl-count-box strong {
+            display: block;
+            font-size: 22px;
+            font-weight: 800;
+            color: #FED000;
+            line-height: 1.1;
+        }
+
+        .wl-count-box span {
+            font-size: 12px;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .wishlist-main-section {
+            margin: 0 2.5% 40px 2.5%;
+        }
+
+        .wishlist-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .wishlist-toolbar h2 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 800;
+            color: #001f3f;
+        }
+
+        .wl-clear-btn {
+            background-color: #ffffff;
+            color: #001f3f;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 9999px;
+            padding: 7px 16px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .wl-clear-btn:hover {
+            background-color: #001f3f;
+            color: #FED000;
+            border-color: #001f3f;
+        }
+
+        .wishlist-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .wl-card {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            overflow: hidden;
+            text-align: center;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 2px 10px rgba(0, 31, 63, 0.04);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .wl-card:hover {
+            transform: translateY(-3px);
+            border-color: #001f3f;
+        }
+
+        .wl-remove-btn {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid #e2e8f0;
+            background-color: #ffffff;
+            color: #001f3f;
+            font-size: 14px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+            transition: all 0.2s ease;
+        }
+
+        .wl-remove-btn:hover {
+            background-color: #001f3f;
+            color: #FED000;
+            border-color: #001f3f;
+        }
+
+        .wl-card img {
+            width: calc(100% - 24px);
+            height: 215px;
+            object-fit: cover;
+            margin: 12px auto 0 auto;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            background-color: #f8fafc;
+            display: block;
+        }
+
+        .wl-card-body {
+            padding: 15px 16px 17px 16px;
+        }
+
+        .wl-card-body h5 {
+            margin: 0 0 6px 0;
+            font-size: 16.5px;
+            font-weight: 700;
+            color: #0f172a;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .wl-card-rating {
+            font-size: 13px;
+            color: #f59e0b;
+            margin-bottom: 8px;
+        }
+
+        .wl-card-rating span {
+            color: #64748b;
+            font-weight: 600;
+            margin-left: 4px;
+        }
+
+        .wl-card-price {
+            font-size: 18px;
+            font-weight: 800;
+            color: #001f3f;
+            margin-bottom: 13px;
+        }
+
+        .wl-card-price .old-price {
+            font-size: 13.5px;
+            color: #94a3b8;
+            font-weight: 500;
+            text-decoration: line-through;
+            margin-left: 6px;
+        }
+
+        .wl-move-cart-btn {
+            width: 100%;
+            background-color: #001f3f;
+            color: #ffffff;
+            border: 1.5px solid #001f3f;
+            border-radius: 8px;
+            padding: 10px 0;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            transition: all 0.2s ease;
+        }
+
+        .wl-move-cart-btn:hover {
+            background-color: #FED000;
+            color: #001f3f;
+        }
+
+        .wishlist-empty-box {
+            background-color: #ffffff;
+            border: 1.5px dashed #cbd5e1;
+            border-radius: 16px;
+            padding: 56px 24px;
+            text-align: center;
+        }
+
+        .wishlist-empty-box i {
+            font-size: 46px;
+            color: #001f3f;
+            background-color: #f8fafc;
+            width: 84px;
+            height: 84px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .wishlist-empty-box h3 {
+            margin: 0 0 8px 0;
+            font-size: 22px;
+            font-weight: 800;
+            color: #001f3f;
+        }
+
+        .wishlist-empty-box p {
+            margin: 0 0 22px 0;
+            font-size: 14.5px;
+            color: #64748b;
+        }
+
+        .wl-shop-btn {
+            background-color: #001f3f;
+            color: #FED000;
+            text-decoration: none;
+            padding: 11px 26px;
+            border-radius: 9999px;
+            font-size: 14px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        @media (max-width: 1024px) {
+            .wishlist-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .wishlist-banner {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 24px 20px;
+            }
+
+            .wishlist-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <%- include('components/header') %>
+
+    <!-- TOP WISHLIST BANNER -->
+    <section class="wishlist-banner">
+        <div class="wishlist-banner-left">
+            <span class="wl-pill"><i class="fa-solid fa-heart"></i> Saved Favorites</span>
+            <h1>My Wishlist</h1>
+            <p>Review your saved products and move them to your cart whenever you are ready to order.</p>
+        </div>
+        <div class="wishlist-banner-right">
+            <div class="wl-count-box">
+                <strong id="wishlistPageTotal">0</strong>
+                <span>Saved Items</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- WISHLISTED PRODUCTS SECTION -->
+    <section class="wishlist-main-section">
+        <div class="wishlist-toolbar" id="wishlistToolbar" style="display: none;">
+            <h2>Saved Products</h2>
+            <button type="button" class="wl-clear-btn" id="clearWishlistBtn">
+                <i class="fa-solid fa-trash-can"></i> Clear Wishlist
+            </button>
+        </div>
+
+        <div class="wishlist-grid" id="wishlistPageGrid"></div>
+
+        <div class="wishlist-empty-box" id="wishlistEmptyState" style="display: none;">
+            <i class="fa-regular fa-heart"></i>
+            <h3>Your wishlist is empty</h3>
+            <p>Tap the heart icon on any product to save it here for quick access later.</p>
+            <a href="/" class="wl-shop-btn"><i class="fa-solid fa-bag-shopping"></i> Explore Products</a>
+        </div>
+    </section>
+
+    <%- include('components/footer') %>
+    <%- include('components/login-modal') %>
+    <script src="/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,249 @@
+<!-- HERO BANNER SECTION (MULTI-BANNER AUTO SLIDER + FALLBACK) -->
+<style>
+    #homeHero.hero-section,
+    #homeHero.hero-section *,
+    #homeHero.hero-section *::before,
+    #homeHero.hero-section *::after {
+        box-sizing: border-box;
+    }
+
+    #homeHero.hero-section {
+        margin: 18px 2.5%;
+        min-height: 480px;
+        border-radius: 16px;
+        border: 1px solid #e2e8f0;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 6px 22px rgba(0, 31, 63, 0.06);
+        background-color: #ffffff;
+    }
+
+    #homeHero .hero-slides-track {
+        position: relative;
+        width: 100%;
+        min-height: 480px;
+    }
+
+    #homeHero .hero-slide {
+        display: none;
+        width: 100%;
+        min-height: 480px;
+        padding: 58px 4.8%;
+        align-items: center;
+        position: relative;
+    }
+
+    #homeHero .hero-slide.is-active {
+        display: flex;
+    }
+
+    #homeHero .hero-bg-full {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: right center;
+        z-index: 1;
+    }
+
+    #homeHero .hero-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.97) 0%,
+            rgba(255, 255, 255, 0.90) 44%,
+            rgba(255, 255, 255, 0.25) 75%,
+            rgba(255, 255, 255, 0.04) 100%
+        );
+        z-index: 2;
+    }
+
+    #homeHero .hero-content {
+        max-width: 550px;
+        position: relative;
+        z-index: 3;
+    }
+
+    #homeHero .hero-content h2 {
+        font-size: 46px;
+        margin: 14px 0 12px 0;
+        line-height: 1.15;
+    }
+
+    #homeHero .hero-content p {
+        font-size: 15.5px;
+        margin-bottom: 24px;
+        line-height: 1.6;
+    }
+
+    #homeHero .shop-now-btn {
+        padding: 13px 28px;
+        font-size: 15px;
+    }
+
+    #homeHero .super-sale-tag {
+        z-index: 3;
+    }
+
+    #homeHero .slider-dots {
+        position: absolute;
+        bottom: 18px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 8px;
+        z-index: 5;
+    }
+
+    #homeHero .slider-dots .dot {
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        cursor: pointer;
+        border: 1.5px solid #001f3f;
+        background: rgba(255, 255, 255, 0.8);
+        transition: all 0.2s ease;
+    }
+
+    #homeHero .slider-dots .dot.active {
+        background: #FED000;
+        transform: scale(1.18);
+    }
+
+    @media (max-width: 768px) {
+        #homeHero.hero-section,
+        #homeHero .hero-slides-track,
+        #homeHero .hero-slide {
+            min-height: 360px;
+        }
+
+        #homeHero.hero-section {
+            margin: 14px 2.5%;
+        }
+
+        #homeHero .hero-slide {
+            padding: 40px 4.5%;
+        }
+
+        #homeHero .hero-content h2 {
+            font-size: 32px;
+        }
+    }
+</style>
+
+<%
+    const slides = (typeof heroBanners !== 'undefined' && Array.isArray(heroBanners) && heroBanners.length > 0)
+        ? heroBanners
+        : [
+            {
+                badge: 'WELCOME TO SAHULAT ONE',
+                title: 'Shop Smart • Live Better',
+                description: 'Discover top quality electronics, smart gadgets, and everyday essentials with fast delivery and Cash on Delivery across Pakistan.',
+                buttonText: 'Shop Now',
+                buttonLink: '/collections',
+                image: 'https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=1600&q=85',
+                saleSmall: 'UP TO',
+                salePercent: '50%',
+                saleLabel: 'MEGA SALE'
+            }
+        ];
+%>
+
+<section id="homeHero" class="hero-section" data-slide-interval="4000">
+    <div class="hero-slides-track" id="heroSlidesTrack">
+        <% slides.forEach((slide, index) => {
+            const rawTitle = slide.title || 'Shop Smart • Live Better';
+            const formattedTitle = rawTitle.includes('•')
+                ? rawTitle.replace('•', '<span>•</span>')
+                : rawTitle;
+        %>
+            <div class="hero-slide <%= index === 0 ? 'is-active' : '' %>" data-slide-index="<%= index %>">
+                <img src="<%= slide.image %>" alt="<%= slide.title || 'Sahulat One Banner' %>" class="hero-bg-full">
+                <div class="hero-overlay"></div>
+
+                <div class="hero-content">
+                    <% if (slide.badge) { %>
+                        <span class="badge-welcome"><%= slide.badge %></span>
+                    <% } %>
+                    <h2><%- formattedTitle %></h2>
+                    <% if (slide.description) { %>
+                        <p><%= slide.description %></p>
+                    <% } %>
+                    <a href="<%= slide.buttonLink || '/collections' %>" class="shop-now-btn">
+                        <%= slide.buttonText || 'Shop Now' %> <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <% if (slide.salePercent || slide.saleLabel) { %>
+                    <div class="super-sale-tag">
+                        <small><%= slide.saleSmall || 'UP TO' %></small>
+                        <div class="percent"><span><%= slide.salePercent || '50%' %></span> OFF</div>
+                        <h3><%= slide.saleLabel || 'MEGA SALE' %></h3>
+                    </div>
+                <% } %>
+            </div>
+        <% }) %>
+    </div>
+
+    <div class="slider-dots" id="heroSliderDots">
+        <% slides.forEach((_, index) => { %>
+            <span class="dot <%= index === 0 ? 'active' : '' %>" data-dot-index="<%= index %>"></span>
+        <% }) %>
+    </div>
+</section>
+
+<script>
+    (function () {
+        const heroEl = document.getElementById('homeHero');
+        if (!heroEl) return;
+
+        const slides = Array.from(heroEl.querySelectorAll('.hero-slide'));
+        const dots = Array.from(heroEl.querySelectorAll('#heroSliderDots .dot'));
+        if (slides.length <= 1) return;
+
+        const intervalMs = Number(heroEl.getAttribute('data-slide-interval')) || 4000;
+        let currentIndex = 0;
+        let timerId = null;
+
+        function goToSlide(nextIndex) {
+            currentIndex = ((nextIndex % slides.length) + slides.length) % slides.length;
+            slides.forEach((slide, idx) => {
+                slide.classList.toggle('is-active', idx === currentIndex);
+            });
+            dots.forEach((dot, idx) => {
+                dot.classList.toggle('active', idx === currentIndex);
+            });
+        }
+
+        function startAutoSlide() {
+            stopAutoSlide();
+            timerId = setInterval(() => {
+                goToSlide(currentIndex + 1);
+            }, intervalMs);
+        }
+
+        function stopAutoSlide() {
+            if (timerId) {
+                clearInterval(timerId);
+                timerId = null;
+            }
+        }
+
+        dots.forEach((dot) => {
+            dot.addEventListener('click', () => {
+                const idx = Number(dot.getAttribute('data-dot-index'));
+                if (!Number.isNaN(idx)) {
+                    goToSlide(idx);
+                    startAutoSlide();
+                }
+            });
+        });
+
+        heroEl.addEventListener('mouseenter', stopAutoSlide);
+        heroEl.addEventListener('mouseleave', startAutoSlide);
+
+        startAutoSlide();
+    })();
+</script>
