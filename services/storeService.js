@@ -105,15 +105,30 @@ function parseGalleryList(raw) {
 }
 
 function readLocalStore() {
-    const rawData = fs.readFileSync(dataFilePath, 'utf-8');
-    return JSON.parse(rawData);
+    try {
+        if (fs.existsSync(dataFilePath)) {
+            const rawData = fs.readFileSync(dataFilePath, 'utf-8');
+            return JSON.parse(rawData);
+        }
+    } catch (err) {
+        console.warn('Local store read fallback:', err.message);
+    }
+    return {
+        collections: [],
+        products: [],
+        heroBanners: [],
+        announcementBars: [],
+        contactMessages: []
+    };
 }
 
 function writeLocalStore(data) {
+    if (process.env.VERCEL) return;
     fs.writeFileSync(dataFilePath, JSON.stringify(data, null, 2));
 }
 
 function upsertLocalProductMeta(productId, meta) {
+    if (process.env.VERCEL) return;
     try {
         const local = readLocalStore();
         local.products = local.products || [];
