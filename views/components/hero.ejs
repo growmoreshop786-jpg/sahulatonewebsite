@@ -113,22 +113,73 @@
     }
 
     @media (max-width: 768px) {
-        #homeHero.hero-section,
-        #homeHero .hero-slides-track,
-        #homeHero .hero-slide {
-            min-height: 360px;
-        }
-
         #homeHero.hero-section {
-            margin: 14px 2.5%;
+            margin: 10px 12px 0 12px !important;
+            min-height: 0 !important;
+            border-radius: 14px;
+        }
+
+        #homeHero .hero-slides-track {
+            min-height: 0 !important;
         }
 
         #homeHero .hero-slide {
-            padding: 40px 4.5%;
+            min-height: 0 !important;
+            padding: 18px 16px 36px 16px !important;
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            justify-content: flex-start !important;
+            gap: 12px;
+        }
+
+        #homeHero .hero-bg-full {
+            position: relative !important;
+            inset: auto !important;
+            width: 100% !important;
+            height: auto !important;
+            max-height: 210px;
+            object-fit: contain !important;
+            object-position: center !important;
+            border-radius: 10px;
+            order: -1;
+        }
+
+        #homeHero .hero-overlay {
+            display: none !important;
+        }
+
+        #homeHero .hero-content {
+            max-width: 100% !important;
+            width: 100%;
         }
 
         #homeHero .hero-content h2 {
-            font-size: 32px;
+            font-size: 24px !important;
+            margin: 8px 0 8px 0 !important;
+            line-height: 1.22;
+        }
+
+        #homeHero .hero-content p {
+            font-size: 13.5px !important;
+            margin-bottom: 14px !important;
+            line-height: 1.5;
+        }
+
+        #homeHero .shop-now-btn {
+            padding: 10px 20px !important;
+            font-size: 13.5px !important;
+        }
+
+        #homeHero .super-sale-tag {
+            position: static !important;
+            transform: none !important;
+            margin-top: 4px;
+            padding: 8px 14px !important;
+            align-self: flex-start;
+        }
+
+        #homeHero .slider-dots {
+            bottom: 10px;
         }
     }
 </style>

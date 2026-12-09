@@ -1,5 +1,110 @@
 <!-- FOOTER -->
-<footer id="contact">
+<style>
+    #contact.sahulat-footer,
+    #contact.sahulat-footer *,
+    #contact.sahulat-footer *::before,
+    #contact.sahulat-footer *::after {
+        box-sizing: border-box;
+    }
+
+    @media (max-width: 768px) {
+        #contact.sahulat-footer {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+            padding: 24px 14px 18px 14px;
+        }
+
+        #contact .footer-top {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px 14px;
+            align-items: start;
+        }
+
+        #contact .footer-col.footer-about,
+        #contact .footer-col.newsletter-col,
+        #contact .footer-col.social-col {
+            grid-column: 1 / -1;
+        }
+
+        #contact .footer-logo-img {
+            max-height: 44px;
+            width: auto;
+        }
+
+        #contact .footer-col h4 {
+            font-size: 14.5px;
+            margin-bottom: 10px;
+        }
+
+        #contact .footer-col ul {
+            padding: 0;
+            margin: 0;
+            list-style: none;
+        }
+
+        #contact .footer-col ul li {
+            margin-bottom: 7px;
+            font-size: 13px;
+        }
+
+        #contact .subscribe-form {
+            display: flex;
+            flex-direction: row;
+            align-items: stretch;
+            gap: 8px;
+            width: 100%;
+        }
+
+        #contact .subscribe-form input[type="email"] {
+            flex: 1 1 auto;
+            min-width: 0;
+            width: 100%;
+            height: 42px;
+            padding: 0 12px;
+            font-size: 13.5px;
+        }
+
+        #contact .subscribe-form button {
+            flex: 0 0 auto;
+            height: 42px;
+            padding: 0 16px;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        #contact .footer-social-icons {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        #contact .footer-bottom {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 8px;
+            margin-top: 18px;
+            padding-top: 14px;
+            font-size: 12px;
+        }
+    }
+
+    @media (max-width: 420px) {
+        #contact .subscribe-form {
+            flex-direction: column;
+        }
+
+        #contact .subscribe-form button {
+            width: 100%;
+        }
+    }
+</style>
+
+<footer id="contact" class="sahulat-footer">
     <div class="footer-top">
         <div class="footer-col footer-about">
             <a href="/" style="text-decoration: none; display: inline-block;">

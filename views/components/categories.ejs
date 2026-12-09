@@ -193,7 +193,21 @@
 
     @media (max-width: 768px) {
         #categoriesWrapper.categories-wrapper {
-            margin: 14px 2.5%;
+            margin: 14px 12px !important;
+            gap: 10px;
+        }
+
+        #categoriesWrapper .cat-title {
+            font-size: 20px;
+        }
+
+        #categoriesWrapper .cat-carousel-row {
+            gap: 6px;
+        }
+
+        #categoriesWrapper .categories-section {
+            gap: 10px;
+            padding: 10px 2px 6px 2px;
         }
 
         #categoriesWrapper .category-item {
@@ -201,16 +215,40 @@
         }
 
         #categoriesWrapper .cat-thumb-circle {
-            width: 74px;
-            height: 74px;
+            width: 66px;
+            height: 66px;
+            margin-bottom: 7px;
         }
 
         #categoriesWrapper .cat-thumb-circle i {
-            font-size: 30px;
+            font-size: 26px;
         }
 
         #categoriesWrapper .category-item p {
-            font-size: 12.5px;
+            font-size: 11.5px;
+            line-height: 1.25;
+        }
+
+        #categoriesWrapper .cat-scroll-btn {
+            flex: 0 0 32px;
+            width: 32px;
+            height: 32px;
+            font-size: 12px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        #categoriesWrapper .category-item {
+            flex: 0 0 calc((100% - (2 * 8px)) / 3);
+        }
+
+        #categoriesWrapper .categories-section {
+            gap: 8px;
+        }
+
+        #categoriesWrapper .cat-thumb-circle {
+            width: 60px;
+            height: 60px;
         }
     }
 </style>

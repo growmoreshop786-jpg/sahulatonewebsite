@@ -1,4 +1,4 @@
-<!-- BEST SELLERS SECTION (CLEAN PRODUCT SHOWCASE WITH WISHLIST & CART INTEGRATION) -->
+<!-- BEST SELLERS SECTION (HORIZONTAL SLIDER WITH < > ARROWS, WISHLIST & CART INTEGRATION) -->
 <style>
     #best-sellers.section-container,
     #best-sellers.section-container *,
@@ -41,7 +41,7 @@
             repeat;
     }
 
-    /* Top-left corner wedge matching reference */
+    /* Top-left corner wedge */
     #best-sellers.section-container::before {
         content: '';
         position: absolute;
@@ -61,7 +61,7 @@
         z-index: 1;
     }
 
-    /* Bottom-right corner wedge matching reference */
+    /* Bottom-right corner wedge */
     #best-sellers.section-container::after {
         content: '';
         position: absolute;
@@ -82,7 +82,7 @@
     }
 
     #best-sellers .section-header,
-    #best-sellers .products-grid {
+    #best-sellers .bs-slider-wrapper {
         position: relative;
         z-index: 2;
     }
@@ -133,13 +133,70 @@
         border-color: #001f3f;
     }
 
+    /* Slider wrapper & < > navigation buttons */
+    #best-sellers .bs-slider-wrapper {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+
+    #best-sellers .bs-nav-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        border: 2px solid #001f3f;
+        background-color: #ffffff;
+        color: #001f3f;
+        font-size: 16px;
+        font-weight: 800;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 6;
+        box-shadow: 0 8px 20px rgba(0, 31, 63, 0.2);
+        transition: all 0.2s ease;
+    }
+
+    #best-sellers .bs-nav-btn:hover {
+        background-color: #001f3f;
+        color: #FED000;
+        transform: translateY(-50%) scale(1.06);
+    }
+
+    #best-sellers .bs-nav-prev {
+        left: -6px;
+    }
+
+    #best-sellers .bs-nav-next {
+        right: -6px;
+    }
+
+    /* Horizontal Slider Track (4 cards on desktop) */
     #best-sellers .products-grid {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 20px;
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        gap: 18px;
+        overflow-x: auto;
+        scroll-behavior: smooth;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        width: 100%;
+        padding: 4px 4px 10px 4px;
+    }
+
+    #best-sellers .products-grid::-webkit-scrollbar {
+        display: none;
     }
 
     #best-sellers .product-card {
+        flex: 0 0 calc((100% - 54px) / 4);
+        min-width: calc((100% - 54px) / 4);
+        scroll-snap-align: start;
         background-color: #ffffff;
         border: 1px solid #e2e8f0;
         border-radius: 16px;
@@ -351,7 +408,6 @@
         transition: all 0.2s ease;
     }
 
-    /* Yellow right-side diagonal corner accent on Add to Cart button */
     #best-sellers .add-to-cart-btn::after {
         content: '';
         position: absolute;
@@ -426,22 +482,26 @@
     }
 
     @media (max-width: 1024px) {
+        #best-sellers .product-card {
+            flex: 0 0 calc((100% - 14px) / 2);
+            min-width: calc((100% - 14px) / 2);
+        }
+
         #best-sellers .products-grid {
-            grid-template-columns: repeat(2, 1fr);
             gap: 14px;
         }
     }
 
     @media (max-width: 600px) {
         #best-sellers.section-container {
-            margin: 20px 2.5%;
-            padding: 16px 12px 20px 12px;
+            margin: 18px 12px;
+            padding: 16px 10px 20px 10px;
         }
 
         #best-sellers.section-container::before,
         #best-sellers.section-container::after {
-            width: 150px;
-            height: 82px;
+            width: 140px;
+            height: 76px;
         }
 
         #best-sellers .section-header {
@@ -449,38 +509,62 @@
             flex-direction: column;
             align-items: center;
             gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        #best-sellers .section-header h3 {
+            font-size: 20px;
         }
 
         #best-sellers .products-grid {
-            grid-template-columns: repeat(2, 1fr);
             gap: 10px;
         }
 
+        #best-sellers .product-card {
+            flex: 0 0 calc((100% - 10px) / 2);
+            min-width: calc((100% - 10px) / 2);
+        }
+
+        #best-sellers .bs-nav-btn {
+            width: 34px;
+            height: 34px;
+            font-size: 13px;
+        }
+
+        #best-sellers .bs-nav-prev {
+            left: -2px;
+        }
+
+        #best-sellers .bs-nav-next {
+            right: -2px;
+        }
+
         #best-sellers .product-media {
-            width: calc(100% - 16px);
-            height: 165px;
-            margin: 8px auto 0 auto;
+            width: calc(100% - 14px);
+            height: 155px;
+            margin: 7px auto 0 auto;
         }
 
         #best-sellers .product-body {
-            padding: 12px;
+            padding: 10px;
         }
 
         #best-sellers .product-card h5 {
-            font-size: 14.5px;
+            font-size: 14px;
         }
 
         #best-sellers .price {
-            font-size: 15.5px;
+            font-size: 15px;
+            margin-bottom: 10px;
         }
 
         #best-sellers .add-to-cart-btn {
-            padding: 9px 8px;
-            font-size: 12.5px;
+            padding: 8px 6px;
+            font-size: 12px;
         }
 
         #best-sellers .add-to-cart-btn::after {
-            width: 18px;
+            width: 16px;
         }
 
         .cart-toast-notification {
@@ -497,60 +581,70 @@
         <a href="/best-sellers" class="view-all">View All Products <i class="fa-solid fa-arrow-right"></i></a>
     </div>
 
-    <div class="products-grid">
-        <% products.forEach((product, idx) => {
-            const pid = product.id || ('prod-' + idx + '-' + String(product.name || '').toLowerCase().replace(/[^a-z0-9]+/g, '-'));
-            const numPrice = Number(String(product.price || '').replace(/[^0-9.]/g, ''));
-            const numOldPrice = Number(String(product.oldPrice || '').replace(/[^0-9.]/g, ''));
-            const discountPct = (numOldPrice > numPrice && numPrice > 0)
-                ? Math.round(((numOldPrice - numPrice) / numOldPrice) * 100)
-                : 0;
-            const rawGallery = Array.isArray(product.gallery) && product.gallery.length > 0
-                ? product.gallery
-                : [product.image];
-            const cardGallery = Array.from(
-                new Set(rawGallery.map(u => String(u || '').trim()).filter(Boolean))
-            );
-            const mainCardImg = cardGallery[0] || product.image || '';
-        %>
-            <div class="product-card"
-                 data-product-id="<%= pid %>"
-                 data-product-name="<%= product.name %>"
-                 data-product-price="<%= product.price %>"
-                 data-product-old-price="<%= product.oldPrice || '' %>"
-                 data-product-image="<%= mainCardImg %>"
-                 data-product-rating="<%= product.rating || '4.8' %>"
-                 data-gallery='<%= JSON.stringify(cardGallery) %>'>
-                <div class="product-media">
-                    <% if (product.badge) { %>
-                        <span class="p-badge <%= product.badgeColor %>"><%= product.badge %></span>
-                    <% } %>
-                    <button type="button" class="wishlist-toggle-btn" title="Add to Wishlist" aria-label="Add to Wishlist">
-                        <i class="fa-regular fa-heart"></i>
-                    </button>
-                    <a href="/product/<%= pid %>" class="product-link" style="display:block; width:100%; height:100%;">
-                        <img src="<%= mainCardImg %>" alt="<%= product.name %>">
-                    </a>
-                    <% if (discountPct > 0) { %>
-                        <span class="discount-pill">-<%= discountPct %>%</span>
-                    <% } %>
-                </div>
-                <div class="product-body">
-                    <a href="/product/<%= pid %>" class="product-link">
-                        <h5><%= product.name %></h5>
-                    </a>
-                    <div class="rating">
-                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
-                        <span><%= product.rating %></span>
+    <div class="bs-slider-wrapper">
+        <button type="button" class="bs-nav-btn bs-nav-prev" id="bsSliderPrev" aria-label="Previous Best Sellers">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+
+        <div class="products-grid" id="bestSellersSliderTrack">
+            <% products.forEach((product, idx) => {
+                const pid = product.id || ('prod-' + idx + '-' + String(product.name || '').toLowerCase().replace(/[^a-z0-9]+/g, '-'));
+                const numPrice = Number(String(product.price || '').replace(/[^0-9.]/g, ''));
+                const numOldPrice = Number(String(product.oldPrice || '').replace(/[^0-9.]/g, ''));
+                const discountPct = (numOldPrice > numPrice && numPrice > 0)
+                    ? Math.round(((numOldPrice - numPrice) / numOldPrice) * 100)
+                    : 0;
+                const rawGallery = Array.isArray(product.gallery) && product.gallery.length > 0
+                    ? product.gallery
+                    : [product.image];
+                const cardGallery = Array.from(
+                    new Set(rawGallery.map(u => String(u || '').trim()).filter(Boolean))
+                );
+                const mainCardImg = cardGallery[0] || product.image || '';
+            %>
+                <div class="product-card"
+                     data-product-id="<%= pid %>"
+                     data-product-name="<%= product.name %>"
+                     data-product-price="<%= product.price %>"
+                     data-product-old-price="<%= product.oldPrice || '' %>"
+                     data-product-image="<%= mainCardImg %>"
+                     data-product-rating="<%= product.rating || '4.8' %>"
+                     data-gallery='<%= JSON.stringify(cardGallery) %>'>
+                    <div class="product-media">
+                        <% if (product.badge) { %>
+                            <span class="p-badge <%= product.badgeColor %>"><%= product.badge %></span>
+                        <% } %>
+                        <button type="button" class="wishlist-toggle-btn" title="Add to Wishlist" aria-label="Add to Wishlist">
+                            <i class="fa-regular fa-heart"></i>
+                        </button>
+                        <a href="/product/<%= pid %>" class="product-link" style="display:block; width:100%; height:100%;">
+                            <img src="<%= mainCardImg %>" alt="<%= product.name %>">
+                        </a>
+                        <% if (discountPct > 0) { %>
+                            <span class="discount-pill">-<%= discountPct %>%</span>
+                        <% } %>
                     </div>
-                    <div class="price">
-                        <span>Rs. <%= product.price %></span>
-                        <% if (product.oldPrice) { %><span class="old-price">Rs. <%= product.oldPrice %></span><% } %>
+                    <div class="product-body">
+                        <a href="/product/<%= pid %>" class="product-link">
+                            <h5><%= product.name %></h5>
+                        </a>
+                        <div class="rating">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                            <span><%= product.rating %></span>
+                        </div>
+                        <div class="price">
+                            <span>Rs. <%= product.price %></span>
+                            <% if (product.oldPrice) { %><span class="old-price">Rs. <%= product.oldPrice %></span><% } %>
+                        </div>
+                        <button type="button" class="add-to-cart-btn"><i class="fa-solid fa-cart-shopping"></i> Add to Cart</button>
                     </div>
-                    <button type="button" class="add-to-cart-btn"><i class="fa-solid fa-cart-shopping"></i> Add to Cart</button>
                 </div>
-            </div>
-        <% }) %>
+            <% }) %>
+        </div>
+
+        <button type="button" class="bs-nav-btn bs-nav-next" id="bsSliderNext" aria-label="Next Best Sellers">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
     </div>
 </section>
 
@@ -562,9 +656,40 @@
 <script>
     (function () {
         const section = document.getElementById('best-sellers');
+        const track = document.getElementById('bestSellersSliderTrack');
+        const prevBtn = document.getElementById('bsSliderPrev');
+        const nextBtn = document.getElementById('bsSliderNext');
         const toastEl = document.getElementById('cartToastNotification');
         const toastMsgEl = document.getElementById('cartToastMessage');
         if (!section) return;
+
+        // Left / Right slider arrow controls
+        if (track && prevBtn && nextBtn) {
+            function getScrollStep() {
+                const firstCard = track.querySelector('.product-card');
+                if (!firstCard) return 260;
+                const style = window.getComputedStyle(track);
+                const gap = parseFloat(style.columnGap || style.gap || '14') || 14;
+                return firstCard.getBoundingClientRect().width + gap;
+            }
+
+            prevBtn.addEventListener('click', () => {
+                if (track.scrollLeft <= 5) {
+                    track.scrollTo({ left: track.scrollWidth, behavior: 'smooth' });
+                } else {
+                    track.scrollBy({ left: -getScrollStep(), behavior: 'smooth' });
+                }
+            });
+
+            nextBtn.addEventListener('click', () => {
+                const maxScroll = track.scrollWidth - track.clientWidth - 5;
+                if (track.scrollLeft >= maxScroll) {
+                    track.scrollTo({ left: 0, behavior: 'smooth' });
+                } else {
+                    track.scrollBy({ left: getScrollStep(), behavior: 'smooth' });
+                }
+            });
+        }
 
         let toastTimer = null;
         const HOVER_INTERVAL_MS = 950;
