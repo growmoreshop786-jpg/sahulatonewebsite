@@ -1,14 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sahulat One - Shop Smart • Live Better</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="/css/base.css">
-    <link rel="stylesheet" href="/css/header-nav.css">
-    <link rel="stylesheet" href="/css/pages-sections.css">
-    <style>
+<style>
         html,
         body {
             max-width: 100%;
@@ -23,106 +13,110 @@
         }
 
         @media (max-width: 768px) {
-            body > *,
-            header,
-            nav,
-            section,
-            footer,
-            main,
-            [class*="container"],
-            [class*="wrapper"],
-            [class*="section"] {
-                max-width: 100% !important;
-                box-sizing: border-box !important;
-            }
-
-            header,
-            nav,
-            [class*="header"],
-            [class*="nav"],
+            /* 1. Top announcement bar: single clean row, no clipped word */
+            .top-bar,
             [class*="top-bar"],
-            [class*="navbar"] {
-                flex-wrap: wrap !important;
-                height: auto !important;
-                min-height: 0 !important;
-                padding-left: 12px !important;
-                padding-right: 12px !important;
+            [class*="announcement"] {
+                display: flex !important;
+                flex-wrap: nowrap !important;
+                justify-content: space-between !important;
+                align-items: center !important;
                 gap: 8px !important;
+                padding: 8px 10px !important;
+                font-size: 11px !important;
             }
 
+            .top-bar *,
+            [class*="top-bar"] *,
+            [class*="announcement"] * {
+                white-space: nowrap !important;
+                font-size: 11px !important;
+            }
+
+            /* 2. Nav bar: clean horizontal/scrollable strip instead of tall wrapped box */
+            nav,
+            .navbar,
+            .nav-bar,
+            [class*="navbar"],
+            [class*="nav-menu"],
+            [class*="nav-links"] {
+                display: flex !important;
+                flex-wrap: nowrap !important;
+                overflow-x: auto !important;
+                overflow-y: visible !important;
+                -webkit-overflow-scrolling: touch;
+                gap: 6px !important;
+                padding: 8px 10px !important;
+                border-radius: 0 !important;
+                align-items: center !important;
+            }
+
+            nav a,
+            .navbar a,
+            [class*="nav"] a,
+            [class*="nav"] button {
+                flex: 0 0 auto !important;
+                white-space: nowrap !important;
+                font-size: 13px !important;
+                padding: 7px 12px !important;
+            }
+
+            /* Search bar full width cleanly */
             input[type="search"],
             input[type="text"],
-            [class*="search"] {
+            [class*="search-box"],
+            [class*="search-bar"],
+            [class*="header-search"] {
                 width: 100% !important;
                 max-width: 100% !important;
                 box-sizing: border-box !important;
             }
 
-            [class*="dropdown"],
-            [class*="menu"] {
+            /* 3. Hero banner: full width clean card/banner */
+            .hero,
+            .hero-section,
+            [class*="hero"] {
+                width: 100% !important;
                 max-width: 100% !important;
-                left: 0 !important;
-                right: 0 !important;
+                padding: 10px 12px !important;
+                box-sizing: border-box !important;
             }
 
-            [class*="hero"],
-            [class*="banner"] {
-                flex-direction: column !important;
+            .hero img,
+            .hero-section img,
+            [class*="hero"] img {
+                width: 100% !important;
+                max-width: 100% !important;
                 height: auto !important;
-                min-height: 0 !important;
-                padding: 20px 12px !important;
-                text-align: center !important;
+                object-fit: cover !important;
+                border-radius: 12px;
             }
 
-            [class*="grid"],
-            [class*="row"],
-            [class*="cards"],
-            [class*="products"],
-            [class*="categories"] {
+            /* 4. Product & Category grids: 2 clean columns on mobile */
+            .categories-grid,
+            .products-grid,
+            .best-sellers-grid,
+            [class*="products-grid"],
+            [class*="categories-grid"] {
                 display: grid !important;
                 grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
                 gap: 12px !important;
                 width: 100% !important;
+                box-sizing: border-box !important;
             }
 
-            [class*="footer"] [class*="grid"],
-            [class*="footer"] [class*="row"],
-            [class*="detail"] {
+            .offer-banners,
+            [class*="offer-banners"] {
+                display: grid !important;
                 grid-template-columns: 1fr !important;
+                gap: 12px !important;
             }
 
-            h1 { font-size: 24px !important; }
-            h2 { font-size: 20px !important; }
-            h3 { font-size: 17px !important; }
-        }
-
-        @media (max-width: 420px) {
-            [class*="grid"],
-            [class*="row"],
-            [class*="cards"],
-            [class*="products"],
-            [class*="categories"] {
-                grid-template-columns: 1fr !important;
+            /* Footer stacked cleanly */
+            footer,
+            [class*="footer"] {
+                max-width: 100% !important;
+                box-sizing: border-box !important;
             }
         }
     </style>
-</head>
-<body>
-
-    <%- include('components/header') %>
-
-    <%- include('components/hero') %>
-
-    <%- include('components/categories') %>
-
-    <%- include('components/best-sellers') %>
-
-    <%- include('components/offer-banners') %>
-
-    <%- include('components/footer') %>
-
-    <%- include('components/login-modal') %>
-
-    <script src="/script.js"></script>
-</body>
-</html>
