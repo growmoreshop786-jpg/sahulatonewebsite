@@ -1,4 +1,14 @@
-<style>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sahulat One - Shop Smart • Live Better</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/header-nav.css">
+    <link rel="stylesheet" href="/css/pages-sections.css">
+    <style>
         html,
         body {
             max-width: 100%;
@@ -13,7 +23,7 @@
         }
 
         @media (max-width: 768px) {
-            /* 1. Top announcement bar: single clean row, no clipped word */
+            /* Top bar: single row, no clipped text */
             .top-bar,
             [class*="top-bar"],
             [class*="announcement"] {
@@ -33,7 +43,7 @@
                 font-size: 11px !important;
             }
 
-            /* 2. Nav bar: clean horizontal/scrollable strip instead of tall wrapped box */
+            /* Navigation: clean horizontal strip instead of boxed wrap */
             nav,
             .navbar,
             .nav-bar,
@@ -61,7 +71,7 @@
                 padding: 7px 12px !important;
             }
 
-            /* Search bar full width cleanly */
+            /* Search bar full width */
             input[type="search"],
             input[type="text"],
             [class*="search-box"],
@@ -72,7 +82,7 @@
                 box-sizing: border-box !important;
             }
 
-            /* 3. Hero banner: full width clean card/banner */
+            /* Hero banner full width */
             .hero,
             .hero-section,
             [class*="hero"] {
@@ -92,7 +102,7 @@
                 border-radius: 12px;
             }
 
-            /* 4. Product & Category grids: 2 clean columns on mobile */
+            /* Grids & banners */
             .categories-grid,
             .products-grid,
             .best-sellers-grid,
@@ -112,7 +122,6 @@
                 gap: 12px !important;
             }
 
-            /* Footer stacked cleanly */
             footer,
             [class*="footer"] {
                 max-width: 100% !important;
@@ -120,3 +129,23 @@
             }
         }
     </style>
+</head>
+<body>
+
+    <%- include('components/header') %>
+
+    <%- include('components/hero') %>
+
+    <%- include('components/categories') %>
+
+    <%- include('components/best-sellers') %>
+
+    <%- include('components/offer-banners') %>
+
+    <%- include('components/footer') %>
+
+    <%- include('components/login-modal') %>
+
+    <script src="/script.js"></script>
+</body>
+</html>
